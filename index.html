@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김제시가족센터 · 결혼이민자 갈등 진단(30문항)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Sans+Khmer:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Sans+Lao:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0c192c;
+      --navy-mid: #1a3154;
+      --gold: #b58938;
+      --gold-bright: #d6ad5c;
+      --gold-soft: #f7f1e3;
+      --gold-border: rgba(181, 137, 56, 0.38);
+      --ivory: #f5f2eb;
+      --ivory-warm: #ece6d8;
+      --white: #ffffff;
+      --sheen: #fdfcf9;
+      --ink: #161e2a;
+      --muted: #596475;
+      --line: #e2dcd0;
+      --line-gold: #d5c4a1;
+      --high: #145a40;
+      --high-bg: #e6f4ee;
+      --mid: #1a3154;
+      --mid-bg: #eef2f8;
+      --low: #8f4b0a;
+      --low-bg: #fff0de;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card:
+        0 24px 54px -20px rgba(12, 25, 44, 0.16),
+        0 6px 18px -6px rgba(12, 25, 44, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px 96px;
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -10%, rgba(181, 137, 56, 0.16), transparent 70%),
+        radial-gradient(circle at 10% 20%, rgba(12, 25, 44, 0.05), transparent 42%),
+        radial-gradient(circle at 90% 75%, rgba(181, 137, 56, 0.09), transparent 45%),
+        var(--ivory);
+      color: var(--ink);
+      font-family: "Noto Sans KR", "Noto Sans", "Noto Sans Khmer", "Noto Sans Thai", "Noto Sans Lao", sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .lang-bar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-lg);
+      padding: 15px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lang-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .bilingual-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy-mid);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .bilingual-toggle input {
+      accent-color: var(--navy);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .lang-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--sheen);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-pill:hover {
+      border-color: var(--gold);
+      background: var(--white);
+      transform: translateY(-1px);
+    }
+
+    .lang-pill.active {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 6px 16px rgba(12, 25, 44, 0.22);
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-md);
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 24px rgba(12, 25, 44, 0.08);
+    }
+
+    .top-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .progress-stat {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--ivory-warm);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy), var(--gold-bright));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .lux-card {
+      position: relative;
+      background: linear-gradient(180deg, var(--white) 0%, var(--sheen) 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 34px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .lux-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(181, 137, 56, 0.2);
+      border-radius: calc(var(--radius-xl) - 7px);
+      pointer-events: none;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .en-sub {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin: 0 0 4px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: "Noto Serif KR", serif;
+      font-size: clamp(1.46rem, 2.7vw, 2.02rem);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.32;
+    }
+
+    .gold-divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold), transparent);
+      margin: 14px 0 18px;
+    }
+
+    .desc-text {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-mid);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(181, 137, 56, 0.18);
+    }
+
+    .other-nat-wrap {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .other-nat-wrap.visible {
+      display: block;
+    }
+
+    .dim-block {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-gold);
+    }
+
+    .dim-block:first-child {
+      margin-top: 8px;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .dim-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 12px 16px;
+      background: var(--gold-soft);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius-sm);
+    }
+
+    .dim-title {
+      font-family: "Noto Serif KR", serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .dim-caption {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .q-row {
+      padding: 16px 12px;
+      margin: 2px -12px;
+      border-radius: var(--radius-md);
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 96px;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .q-row:last-child {
+      border-bottom: none;
+    }
+
+    .q-row.unanswered-focus {
+      background: var(--low-bg);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 0 4px rgba(181, 137, 56, 0.16);
+    }
+
+    .q-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .q-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--ivory-warm);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .rev-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--low);
+      background: var(--low-bg);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .miss-chip {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #991b1b;
+      background: #fee2e2;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .q-prompt {
+      font-size: 0.99rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 4px 0;
+    }
+
+    .q-ko {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 2px 0 11px;
+    }
+
+    .likert-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(110px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .likert-grid {
+        grid-template-columns: 1fr;
+      }
+      .lux-card {
+        padding: 22px 18px;
+      }
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-label:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .opt-label input {
+      accent-color: var(--navy);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .opt-label.active {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: var(--white);
+      border-color: var(--navy);
+      font-weight: 600;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.93rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(12, 25, 44, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--white);
+      color: var(--navy);
+      border-color: var(--line-gold);
+    }
+
+    .btn-ghost:hover {
+      background: var(--gold-soft);
+    }
+
+    .warn-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--low-bg);
+      border: 1px solid var(--gold-border);
+      color: var(--low);
+      font-weight: 700;
+      font-size: 0.89rem;
+    }
+
+    .sync-status {
+      margin-top: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    #resultSection {
+      display: none;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--line-gold);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .kpi-k {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-v {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .kpi-s {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .visual-grid {
+      display: grid;
+      grid-template-columns: minmax(270px, 340px) 1fr;
+      gap: 26px;
+      align-items: center;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 780px) {
+      .visual-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .radar-box {
+      display: flex;
+      justify-content: center;
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.89rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .bar-bg {
+      height: 10px;
+      background: var(--ivory-warm);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fg {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy), var(--gold-bright));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      font-size: 0.89rem;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    td.left, th.left {
+      text-align: left;
+    }
+
+    .badge-high {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--high-bg);
+      color: var(--high);
+      font-weight: 700;
+      font-size: 0.79rem;
+    }
+
+    .badge-mid {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--mid-bg);
+      color: var(--mid);
+      font-weight: 700;
+      font-size: 0.79rem;
+    }
+
+    .badge-low {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--low-bg);
+      color: var(--low);
+      font-weight: 700;
+      font-size: 0.79rem;
+    }
+
+    .profile-report {
+      margin-top: 20px;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 0.92rem;
+    }
+
+    .profile-report h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .foot {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: var(--white); padding: 0; }
+      .lux-card { box-shadow: none; border: 1px solid #bbb; }
+      .lux-card::before { display: none; }
+      #resultSection { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="lang-bar no-print">
+      <div class="lang-bar-top">
+        <span class="brand-mark">✦ 김제시가족센터 · MARRIAGE MIGRANT CONFLICT &amp; COPING SURVEY (30 ITEMS)</span>
+        <label class="bilingual-toggle">
+          <input type="checkbox" id="toggleKoSub" checked />
+          <span id="lblKoSub">한국어 원문 병기</span>
+        </label>
+      </div>
+      <div class="lang-pills" id="langPills">
+        <button type="button" class="lang-pill active" data-lang="ko">한국어</button>
+        <button type="button" class="lang-pill" data-lang="vi">Tiếng Việt</button>
+        <button type="button" class="lang-pill" data-lang="km">ភាសាខ្មែរ</button>
+        <button type="button" class="lang-pill" data-lang="th">ภาษาไทย</button>
+        <button type="button" class="lang-pill" data-lang="lo">ພາສາລາວ</button>
+        <button type="button" class="lang-pill" data-lang="ja">日本語</button>
+        <button type="button" class="lang-pill" data-lang="tl">Filipino</button>
+        <button type="button" class="lang-pill" data-lang="zh">简体中文</button>
+      </div>
+    </header>
+
+    <div class="top-bar no-print">
+      <div class="top-bar-row">
+        <span class="brand-mark" id="uiScaleHint">1. 전혀 그렇지 않다 ~ 5. 매우 그렇다</span>
+        <span class="progress-stat" id="progressText">응답 진행: 0 / 30 (0%)</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <section class="lux-card">
+      <span class="pill-badge" id="uiBadge">결혼이민자 갈등 요인 및 대처 역량 진단 · 5차원 30문항</span>
+      <div class="en-sub">GIMJE FAMILY CENTER · CONFLICT &amp; RESOLUTION ASSESSMENT (30 ITEMS)</div>
+      <h1 id="uiTitle">결혼이민자 갈등 진단 및 소통·조율 역량 설문 (30문항)</h1>
+      <div class="gold-divider"></div>
+      <p class="desc-text" id="uiDesc">
+        결혼이민자 여러분이 가정과 지역사회에서 겪는 문화·역할 기대 차이, 소통 맥락, 갈등 대처 방식, 정서적 부담, 그리고 지지 자원 활용 정도를 살펴보는 자가진단입니다. 평소 경험에 가장 가까운 번호를 선택해 주세요.
+      </p>
+
+      <div class="meta-grid">
+        <div class="field">
+          <label for="respName" id="lblName">성명 / 이니셜</label>
+          <input type="text" id="respName" placeholder="예: 홍길동 / 참여자-01" />
+        </div>
+        <div class="field">
+          <label for="respNat" id="lblNat">국적</label>
+          <select id="respNat"></select>
+          <div class="other-nat-wrap" id="otherNatWrap">
+            <input type="text" id="respNatOther" placeholder="" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="respStay" id="lblStay">한국정착기간</label>
+          <select id="respStay"></select>
+        </div>
+      </div>
+    </section>
+
+    <section class="lux-card no-print">
+      <form id="conflictForm">
+        <div id="itemsContainer"></div>
+        <div class="warn-box" id="warnBox"></div>
+        <div class="action-bar">
+          <button type="submit" class="btn btn-primary" id="btnSubmit">결과 및 진단 리포트 보기</button>
+          <button type="reset" class="btn btn-ghost" id="btnReset">전체 초기화</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="lux-card" id="resultSection">
+      <span class="pill-badge" id="uiResBadge">갈등 진단 결과 리포트</span>
+      <h2 class="dim-title" id="uiResTitle" style="font-size:1.35rem;border:none;background:none;padding:0;margin:0 0 8px;">갈등 대처 및 조율 5차원 결과표</h2>
+      <p class="desc-text" id="metaSummary" style="margin-bottom:6px;"></p>
+      <div class="sync-status no-print" id="syncStatus"></div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="visual-grid">
+        <div class="radar-box">
+          <svg id="radarSvg" width="290" height="275" viewBox="0 0 290 275" aria-label="5개 차원 방사형 차트"></svg>
+        </div>
+        <div class="bar-list" id="barList"></div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left" id="thDim">갈등 진단 차원 (각 6문항)</th>
+              <th id="thSum">조율점 (/30)</th>
+              <th id="thAvg">평균 (/5.0)</th>
+              <th id="thGrade">수준</th>
+              <th class="left" id="thGuide">차원별 해석 및 실천 제안</th>
+            </tr>
+          </thead>
+          <tbody id="resultTbody"></tbody>
+          <tfoot>
+            <tr>
+              <th class="left" id="footLabel">전체 갈등 대처 종합 (30문항)</th>
+              <th id="footSum">-</th>
+              <th id="footAvg">-</th>
+              <th id="footGrade">-</th>
+              <th class="left" id="footNote">-</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="profile-report" id="profileReport"></div>
+
+      <div class="action-bar no-print">
+        <button type="button" class="btn btn-ghost" id="btnCsv">결과 CSV 저장</button>
+        <button type="button" class="btn btn-ghost" id="btnPrint" onclick="window.print()">인쇄 / PDF 저장</button>
+      </div>
+    </section>
+
+    <footer class="foot no-print" id="uiFooter">
+      김제시가족센터 · 결혼이민자 갈등 요인 및 대처 역량 진단 (30 Items)
+    </footer>
+  </div>
+
+  <script>
+    // 배포된 갈등진단 Apps Script 웹 앱 URL(/exec)을 입력하세요.
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/여기에_갈등진단_웹앱_URL_입력/exec";
+
+    const NATIONALITIES = [
+      { value: "", labels: { ko: "국적을 선택하세요", vi: "Chọn quốc tịch", km: "ជ្រើសរើសសញ្ជាតិ", th: "เลือกสัญชาติ", lo: "ເລືອກສັນຊາດ", ja: "国籍を選択してください", tl: "Piliin ang nasyonalidad", zh: "请选择国籍" } },
+      { value: "베트남", labels: { ko: "베트남", vi: "Việt Nam", km: "វៀតណាម", th: "เวียดนาม", lo: "ຫວຽດນາມ", ja: "ベトナム", tl: "Vietnam", zh: "越南" } },
+      { value: "캄보디아", labels: { ko: "캄보디아", vi: "Campuchia", km: "កម្ពុជា", th: "กัมพูชา", lo: "ກຳປູເຈຍ", ja: "カンボジア", tl: "Cambodia", zh: "柬埔寨" } },
+      { value: "태국", labels: { ko: "태국", vi: "Thái Lan", km: "ថៃ", th: "ไทย", lo: "ໄທ", ja: "タイ", tl: "Thailand", zh: "泰国" } },
+      { value: "라오스", labels: { ko: "라오스", vi: "Lào", km: "ឡាវ", th: "ลาว", lo: "ລາວ", ja: "ラオス", tl: "Laos", zh: "老挝" } },
+      { value: "일본", labels: { ko: "일본", vi: "Nhật Bản", km: "ជប៉ុន", th: "ญี่ปุ่น", lo: "ຍີ່ປຸ່ນ", ja: "日本", tl: "Japan", zh: "日本" } },
+      { value: "필리핀", labels: { ko: "필리핀", vi: "Philippines", km: "ហ្វីលីពីន", th: "ฟิลิปปินส์", lo: "ຟີລິບປິນ", ja: "フィリピン", tl: "Pilipinas", zh: "菲律宾" } },
+      { value: "중국", labels: { ko: "중국", vi: "Trung Quốc", km: "ចិន", th: "จีน", lo: "ຈີນ", ja: "中国", tl: "Tsina", zh: "中国" } },
+      { value: "한국", labels: { ko: "한국", vi: "Hàn Quốc", km: "កូរ៉េ", th: "เกาหลี", lo: "ເກົາຫຼີ", ja: "韓国", tl: "Korea", zh: "韩国" } },
+      { value: "기타", labels: { ko: "기타 (직접 입력)", vi: "Khác (Tự nhập)", km: "ផ្សេងៗ (បញ្ចូលដោយខ្លួនឯង)", th: "อื่นๆ (พิมพ์เอง)", lo: "ອື່ນໆ (ພິມເອງ)", ja: "その他（直接入力）", tl: "Iba pa (Ilagay)", zh: "其他（手动输入）" } }
+    ];
+
+    const STAY_PERIODS = [
+      { value: "", labels: { ko: "한국정착기간을 선택하세요", vi: "Chọn thời gian định cư tại Hàn", km: "ជ្រើសរើសរយៈពេលតាំងទីលំនៅនៅកូរ៉េ", th: "เลือกระยะเวลาที่ตั้งถิ่นฐานในเกาหลี", lo: "ເລືອກໄລຍະເວລາຕັ້ງຖິ່ນຖານຢູ່ເກົາຫຼີ", ja: "韓国定着期間を選択してください", tl: "Piliin ang tagal ng paninirahan sa Korea", zh: "请选择在韩定居时间" } },
+      { value: "1년 미만", labels: { ko: "1년 미만", vi: "Dưới 1 năm", km: "ក្រោម ១ ឆ្នាំ", th: "น้อยกว่า 1 ปี", lo: "ຕ່ຳກວ່າ 1 ປີ", ja: "1年未満", tl: "Wala pang 1 taon", zh: "不满1年" } },
+      { value: "1~3년 미만", labels: { ko: "1~3년 미만", vi: "1 đến dưới 3 năm", km: "១ ទៅ ក្រោម ៣ ឆ្នាំ", th: "1 ถึงน้อยกว่า 3 ปี", lo: "1 ຫາ ຕ່ຳກວ່າ 3 ປີ", ja: "1〜3年未満", tl: "1 hanggang wala pang 3 taon", zh: "1~3年不满" } },
+      { value: "3~5년 미만", labels: { ko: "3~5년 미만", vi: "3 đến dưới 5 năm", km: "៣ ទៅ ក្រោម ៥ ឆ្នាំ", th: "3 ถึงน้อยกว่า 5 ปี", lo: "3 ຫາ ຕ່ຳກວ່າ 5 ປີ", ja: "3〜5年未満", tl: "3 hanggang wala pang 5 taon", zh: "3~5年不满" } },
+      { value: "5~10년 미만", labels: { ko: "5~10년 미만", vi: "5 đến dưới 10 năm", km: "៥ ទៅ ក្រោម ១០ ឆ្នាំ", th: "5 ถึงน้อยกว่า 10 ปี", lo: "5 ຫາ ຕ່ຳກວ່າ 10 ປີ", ja: "5〜10年未満", tl: "5 hanggang wala pang 10 taon", zh: "5~10年不满" } },
+      { value: "10년 이상", labels: { ko: "10년 이상", vi: "Từ 10 năm trở lên", km: "១០ ឆ្នាំឡើងទៅ", th: "10 ปีขึ้นไป", lo: "10 ປີຂຶ້ນໄປ", ja: "10年以上", tl: "10 taon o higit pa", zh: "10年以上" } }
+    ];
+
+    const POSITIVE_SCORE_IDS = new Set([6, 12, 18, 24, 25, 26, 27, 28, 29]);
+
+    const UI_LANGS = {
+      ko: {
+        koSubLabel: "한국어 원문 병기",
+        badge: "결혼이민자 갈등 요인 및 대처 역량 진단 · 5차원 30문항",
+        title: "결혼이민자 갈등 진단 및 소통·조율 역량 설문 (30문항)",
+        desc: "결혼이민자 여러분이 가정과 지역사회에서 겪는 문화·역할 기대 차이, 소통 맥락, 갈등 대처 방식, 정서적 부담, 그리고 지지 자원 활용 정도를 살펴보는 자가진단입니다. 평소 경험에 가장 가까운 번호를 선택해 주세요.",
+        name: "성명 / 이니셜",
+        namePh: "예: 홍길동 / 참여자-01",
+        nat: "국적",
+        natOtherPh: "국적을 직접 입력해 주세요",
+        stay: "한국정착기간",
+        progress: "응답 진행",
+        scale: ["1. 전혀 그렇지 않다", "2. 그렇지 않다", "3. 보통이다", "4. 그렇다", "5. 매우 그렇다"],
+        revChip: "역산 채점",
+        missChip: "미응답",
+        warnMissing: "아직 응답하지 않은 문항이 {rem}개 있습니다 ({ids}). 해당 문항으로 이동했습니다.",
+        submit: "결과 및 진단 리포트 보기",
+        reset: "전체 초기화",
+        resBadge: "갈등 진단 결과 리포트",
+        resTitle: "갈등 대처 및 조율 5차원 결과표",
+        metaFmt: "참여자: {name} · 국적: {nat} · 한국정착기간: {stay}",
+        anon: "익명 참여자",
+        unselected: "미선택",
+        thDim: "갈등 진단 차원 (각 6문항)",
+        thSum: "조율점 (/30)",
+        thAvg: "평균 (/5.0)",
+        thGrade: "수준",
+        thGuide: "차원별 해석 및 실천 제안",
+        footLabel: "전체 갈등 대처 종합 (30문항)",
+        footHigh: "문화·역할 차이와 소통 오해를 차분히 조율하고 건강한 지지 자원을 활용하는 상태입니다.",
+        footMid: "일상적 갈등은 감당하고 있으나 취약한 영역에서 대화 기술과 정서적 환기가 필요합니다.",
+        footLow: "갈등 상황에서 회피·자책·정서적 소진 부담이 크므로 개별 상담 및 대화 코칭 연계를 권장합니다.",
+        kpiTotal: "갈등 대처 총점 / 평균",
+        kpiStrong: "가장 안정적인 차원",
+        kpiWeak: "우선 지원 필요 차원",
+        reportTitle: "갈등 진단 종합 요약",
+        strongPrefix: "안정적 강점",
+        weakPrefix: "우선 보완 과제",
+        csv: "결과 CSV 저장",
+        print: "인쇄 / PDF 저장",
+        footer: "김제시가족센터 · 결혼이민자 갈등 요인 및 대처 역량 진단 (30 Items)",
+        syncSaved: "응답이 구글 시트에 자동 기록되어 분석이 갱신되었습니다.",
+        syncPending: "구글 스프레드시트 웹 앱 URL 설정 전입니다. (화면 결과 확인 가능)",
+        syncAlready: "이미 구글 시트에 기록된 응답입니다. (새 응답은 '전체 초기화' 후 제출해 주세요.)",
+        syncErr: "전송 확인이 지연되었습니다: ",
+        grades: { high: "안정·양호", mid: "보통·주의", low: "집중 지원" }
+      },
+      vi: {
+        koSubLabel: "Hiển thị nguyên bản tiếng Hàn",
+        badge: "Đánh giá xung đột & năng lực ứng phó cho người nhập cư kết hôn · 5 chiều 30 câu",
+        title: "Khảo sát chẩn đoán xung đột và năng lực giao tiếp — điều hòa (30 câu)",
+        desc: "Bảng tự đánh giá về sự khác biệt kỳ vọng văn hóa — vai trò, ngữ cảnh giao tiếp, cách ứng phó xung đột, áp lực cảm xúc và việc sử dụng nguồn lực hỗ trợ.",
+        name: "Họ tên / Viết tắt",
+        namePh: "Ví dụ: Nguyễn Minh / Tham gia-01",
+        nat: "Quốc tịch",
+        natOtherPh: "Vui lòng nhập quốc tịch",
+        stay: "Thời gian định cư tại Hàn Quốc",
+        progress: "Tiến độ trả lời",
+        scale: ["1. Hoàn toàn không đồng ý", "2. Không đồng ý", "3. Bình thường", "4. Đồng ý", "5. Hoàn toàn đồng ý"],
+        revChip: "Tính điểm ngược",
+        missChip: "Chưa trả lời",
+        warnMissing: "Còn {rem} câu chưa trả lời ({ids}). Đã chuyển tới câu hỏi chưa trả lời.",
+        submit: "Xem kết quả & Báo cáo",
+        reset: "Đặt lại tất cả",
+        resBadge: "Báo cáo chẩn đoán xung đột",
+        resTitle: "Bảng kết quả 5 chiều ứng phó và điều hòa xung đột",
+        metaFmt: "Người tham gia: {name} · Quốc tịch: {nat} · Thời gian định cư tại Hàn: {stay}",
+        anon: "Người tham gia ẩn danh",
+        unselected: "Chưa chọn",
+        thDim: "Chiều đánh giá (6 câu/chiều)",
+        thSum: "Điểm điều hòa (/30)",
+        thAvg: "TB (/5.0)",
+        thGrade: "Mức độ",
+        thGuide: "Diễn giải & Gợi ý thực hành",
+        footLabel: "Tổng hợp ứng phó xung đột (30 câu)",
+        footHigh: "Điều hòa bình tĩnh sự khác biệt văn hóa — vai trò và tận dụng tốt nguồn lực hỗ trợ.",
+        footMid: "Xử lý được xung đột thường ngày nhưng cần rèn kỹ năng đối thoại và giải tỏa cảm xúc ở phần thấp hơn.",
+        footLow: "Áp lực né tránh, tự trách hoặc kiệt sức cảm xúc cao; nên kết nối tư vấn và huấn luyện đối thoại.",
+        kpiTotal: "Tổng điểm / Trung bình",
+        kpiStrong: "Chiều ổn định nhất",
+        kpiWeak: "Chiều cần hỗ trợ ưu tiên",
+        reportTitle: "Tóm tắt chẩn đoán xung đột",
+        strongPrefix: "Điểm ổn định",
+        weakPrefix: "Nhiệm vụ ưu tiên",
+        csv: "Lưu kết quả CSV",
+        print: "In / Lưu PDF",
+        footer: "Trung tâm Gia đình Gimje · Đánh giá xung đột & ứng phó (30 câu)",
+        syncSaved: "Đã tự động ghi nhận câu trả lời lên Google Sheets.",
+        syncPending: "Chưa cấu hình URL Web App Google Sheets.",
+        syncAlready: "Câu trả lời này đã được gửi lên Google Sheets.",
+        syncErr: "Lỗi đồng bộ: ",
+        grades: { high: "Ổn định", mid: "Cần lưu ý", low: "Ưu tiên hỗ trợ" }
+      },
+      km: {
+        koSubLabel: "បង្ហាញអត្ថបទដើមកូរ៉េផងដែរ",
+        badge: "ការវាយតម្លៃជម្លោះ និងសមត្ថភាពដោះស្រាយ · ៥ ផ្នែក ៣០ សំណួរ",
+        title: "កម្រងសំណួរវាយតម្លៃជម្លោះ និងសមត្ថភាពសន្ទនា — សម្របសម្រួល (៣០ សំណួរ)",
+        desc: "ការវាយតម្លៃដោយខ្លួនឯងលើភាពខុសគ្នានៃការរំពឹងទុកវប្បធម៌ និងតួនាទី បរិបទទំនាក់ទំនង ការដោះស្រាយជម្លោះ អារម្មណ៍ និងការប្រើប្រាស់ធនធានគាំទ្រ។",
+        name: "ឈ្មោះ / អក្សរកាត់",
+        namePh: "ឧទាហរណ៍៖ សុខ ធីតា / អ្នកចូលរួម-០១",
+        nat: "សញ្ជាតិ",
+        natOtherPh: "សូមបញ្ចូលសញ្ជាតិ",
+        stay: "រយៈពេលតាំងទីលំនៅនៅកូរ៉េ",
+        progress: "វឌ្ឍនភាពឆ្លើយ",
+        scale: ["1. មិនយល់ស្របទាល់តែសោះ", "2. មិនយល់ស្រប", "3. ធម្មតា", "4. យល់ស្រប", "5. យល់ស្របទាំងស្រុង"],
+        revChip: "ពិន្ទុបញ្ច្រាស",
+        missChip: "មិនទាន់ឆ្លើយ",
+        warnMissing: "នៅសល់ {rem} សំណួរមិនទាន់ឆ្លើយ ({ids})។ បាននាំទៅកាន់សំណួរមិនទាន់ឆ្លើយ។",
+        submit: "មើលលទ្ធផល និងរបាយការណ៍",
+        reset: "កំណត់ឡើងវិញទាំងអស់",
+        resBadge: "របាយការណ៍វាយតម្លៃជម្លោះ",
+        resTitle: "តារាងលទ្ធផល ៥ ផ្នែកនៃការដោះស្រាយ និងសម្របសម្រួលជម្លោះ",
+        metaFmt: "អ្នកចូលរួម៖ {name} · សញ្ជាតិ៖ {nat} · រយៈពេលតាំងទីលំនៅនៅកូរ៉េ៖ {stay}",
+        anon: "អ្នកចូលរួមមិនបញ្ចេញឈ្មោះ",
+        unselected: "មិនបានជ្រើសរើស",
+        thDim: "ផ្នែកវាយតម្លៃ (៦ សំណួរ/ផ្នែក)",
+        thSum: "ពិន្ទុសម្រប (/30)",
+        thAvg: "មធ្យម (/5.0)",
+        thGrade: "កម្រិត",
+        thGuide: "ការបកស្រាយ និងសំណើអនុវត្ត",
+        footLabel: "សរុបរួមនៃការដោះស្រាយជម្លោះ (៣០ សំណួរ)",
+        footHigh: "សម្របសម្រួលភាពខុសគ្នានៃវប្បធម៌ និងតួនាទីបានស្ងប់ស្ងាត់ និងប្រើប្រាស់ធនធានគាំទ្របានល្អ។",
+        footMid: "ដោះស្រាយជម្លោះប្រចាំថ្ងៃបាន ប៉ុន្តែត្រូវការបច្ចេកទេសសន្ទនា និងការធូរស្បើយផ្លូវចិត្តបន្ថែម។",
+        footLow: "មានសម្ពាធគេចវេះ ទោសខ្លួនឯង ឬហត់នឿយផ្លូវចិត្តខ្ពស់ គួរទទួលការប្រឹក្សា និងណែនាំផ្ទាល់។",
+        kpiTotal: "ពិន្ទុសរុប / មធ្យម",
+        kpiStrong: "ផ្នែកមានស្ថិរភាពបំផុត",
+        kpiWeak: "ផ្នែកត្រូវគាំទ្រជាអាទិភាព",
+        reportTitle: "សេចក្តីសង្ខេបវាយតម្លៃជម្លោះ",
+        strongPrefix: "ចំណុចមានស្ថិរភាព",
+        weakPrefix: "កិច្ចការអាទិភាព",
+        csv: "រក្សាទុក CSV",
+        print: "បោះពុម្ព / PDF",
+        footer: "មជ្ឈមណ្ឌលគ្រួសារគីមជេ · ការវាយតម្លៃជម្លោះ និងសមត្ថភាពដោះស្រាយ (៣០ សំណួរ)",
+        syncSaved: "បានកត់ត្រាចម្លើយទៅកាន់ Google Sheets ដោយស្វ័យប្រវត្តិ។",
+        syncPending: "មិនទាន់បានកំណត់ URL នៃ Google Sheets Web App នៅឡើយទេ។",
+        syncAlready: "ចម្លើយនេះត្រូវបានផ្ញើទៅកាន់ Google Sheets រួចហើយ។",
+        syncErr: "បញ្ហាការផ្ទុកទិន្នន័យ៖ ",
+        grades: { high: "ស្ថិរភាពល្អ", mid: "គួរយកចិត្តទុកដាក់", low: "គាំទ្រជាអាទិភាព" }
+      },
+      th: {
+        koSubLabel: "แสดงภาษาเกาหลีต้นฉบับกำกับ",
+        badge: "แบบประเมินความขัดแย้งและทักษะการคลี่คลายปัญหา · 5 ด้าน 30 ข้อ",
+        title: "แบบสอบถามประเมินความขัดแย้งและการสื่อสารปรับตัว (30 ข้อ)",
+        desc: "แบบประเมินตนเองเกี่ยวกับความต่างของความคาดหวังทางวัฒนธรรมและบทบาท การสื่อสาร การรับมือความขัดแย้ง ผลกระทบทางใจ และการใช้แหล่งสนับสนุน",
+        name: "ชื่อ / ชื่อย่อ",
+        namePh: "เช่น มะลิ / ผู้ตอบ-01",
+        nat: "สัญชาติ",
+        natOtherPh: "กรุณาระบุสัญชาติ",
+        stay: "ระยะเวลาตั้งถิ่นฐานในเกาหลี",
+        progress: "ความคืบหน้าการตอบ",
+        scale: ["1. ไม่เห็นด้วยอย่างยิ่ง", "2. ไม่เห็นด้วย", "3. ปานกลาง", "4. เห็นด้วย", "5. เห็นด้วยอย่างยิ่ง"],
+        revChip: "ย้อนคะแนน",
+        missChip: "ยังไม่ตอบ",
+        warnMissing: "ยังมีคำถามที่ยังไม่ได้ตอบ {rem} ข้อ ({ids}) ระบบเลื่อนไปยังคำถามที่ยังไม่ได้ตอบแล้ว",
+        submit: "ดูผลลัพธ์และรายงาน",
+        reset: "ล้างข้อมูลทั้งหมด",
+        resBadge: "รายงานผลการประเมินความขัดแย้ง",
+        resTitle: "ตารางผลลัพธ์ 5 ด้านของการรับมือและปรับตัวต่อความขัดแย้ง",
+        metaFmt: "ผู้ตอบ: {name} · สัญชาติ: {nat} · ระยะเวลาตั้งถิ่นฐานในเกาหลี: {stay}",
+        anon: "ผู้ตอบไม่ระบุชื่อ",
+        unselected: "ไม่ได้เลือก",
+        thDim: "ด้านการประเมิน (ด้านละ 6 ข้อ)",
+        thSum: "คะแนนปรับตัว (/30)",
+        thAvg: "เฉลี่ย (/5.0)",
+        thGrade: "ระดับ",
+        thGuide: "การแปลผลและข้อเสนอแนะ",
+        footLabel: "ผลรวมการรับมือความขัดแย้ง (30 ข้อ)",
+        footHigh: "ปรับตัวต่อความต่างทางวัฒนธรรมและบทบาทได้อย่างใจเย็น และใช้แหล่งสนับสนุนได้ดี",
+        footMid: "รับมือความขัดแย้งทั่วไปได้ แต่ควรเสริมทักษะการสื่อสารและการผ่อนคลายอารมณ์ในด้านที่ต่ำกว่า",
+        footLow: "มีความเสี่ยงด้านการหลีกเลี่ยง โทษตัวเอง หรือล้าทางใจสูง ควรรับคำปรึกษาและฝึกทักษะการสื่อสาร",
+        kpiTotal: "คะแนนรวม / ค่าเฉลี่ย",
+        kpiStrong: "ด้านที่มั่นคงที่สุด",
+        kpiWeak: "ด้านที่ควรสนับสนุนเร่งด่วน",
+        reportTitle: "สรุปผลการประเมินความขัดแย้ง",
+        strongPrefix: "จุดที่มั่นคง",
+        weakPrefix: "โจทย์ที่ควรพัฒนาเร่งด่วน",
+        csv: "บันทึก CSV",
+        print: "พิมพ์ / บันทึก PDF",
+        footer: "ศูนย์ครอบครัวกิมเจ · แบบประเมินความขัดแย้งและทักษะการคลี่คลายปัญหา (30 ข้อ)",
+        syncSaved: "บันทึกคำตอบลง Google Sheets อัตโนมัติเรียบร้อยแล้ว",
+        syncPending: "ยังไม่ได้ตั้งค่า URL ของ Google Sheets Web App",
+        syncAlready: "คำตอบนี้ถูกส่งไปยัง Google Sheets แล้ว",
+        syncErr: "เกิดข้อผิดพลาดในการส่งข้อมูล: ",
+        grades: { high: "มั่นคงดี", mid: "ควรระวัง", low: "สนับสนุนเร่งด่วน" }
+      },
+      lo: {
+        koSubLabel: "ສະແດງພາສາເກົາຫຼີຕົ້ນສະບັບຄຽງຄູ່",
+        badge: "ແບບປະເມີນຄວາມຂັດແຍ້ງ ແລະ ການຮັບມື · 5 ດ້ານ 30 ຂໍ້",
+        title: "ແບບສອບຖາມປະເມີນຄວາມຂັດແຍ້ງ ແລະ ການສື່ສານປັບຕົວ (30 ຂໍ້)",
+        desc: "ແບບປະເມີນຕົນເອງກ່ຽວກັບຄວາມຕ່າງຂອງຄວາມຄາດຫວັງດ້ານວັດທະນະທຳ ແລະ ບົດບາດ ການສື່ສານ ການຮັບມືຄວາມຂັດແຍ້ງ ຜົນກະທົບທາງໃຈ ແລະ ການໃຊ້ແຫຼ່ງຊ່ວຍເຫຼືອ.",
+        name: "ຊື່ / ຕົວຫຍໍ້",
+        namePh: "ຕົວຢ່າງ: ນ້ອຍ / ຜູ້ຕອບ-01",
+        nat: "ສັນຊາດ",
+        natOtherPh: "ກະລຸນາພິມສັນຊາດ",
+        stay: "ໄລຍະເວລາຕັ້ງຖິ່ນຖານຢູ່ເກົາຫຼີ",
+        progress: "ຄວາມຄືບໜ້າການຕອບ",
+        scale: ["1. ບໍ່ເຫັນດີເລີຍ", "2. ບໍ່ເຫັນດີ", "3. ປານກາງ", "4. ເຫັນດີ", "5. ເຫັນດີຢ່າງຍິ່ງ"],
+        revChip: "ປີ້ນຄະແນນ",
+        missChip: "ຍັງບໍ່ຕອບ",
+        warnMissing: "ຍັງມີຄຳຖາມທີ່ບໍ່ທັນຕອບ {rem} ຂໍ້ ({ids}). ໄດ້ເລື່ອນໄປຫາຄຳຖາມທີ່ຍັງບໍ່ຕອບແລ້ວ.",
+        submit: "ເບິ່ງຜົນ ແລະ ລາຍງານ",
+        reset: "ລ້າງຂໍ້ມູນທັງໝົດ",
+        resBadge: "ລາຍງານຜົນການປະເມີນຄວາມຂັດແຍ້ງ",
+        resTitle: "ຕາຕະລາງຜົນ 5 ດ້ານຂອງການຮັບມື ແລະ ປັບຕົວຕໍ່ຄວາມຂັດແຍ້ງ",
+        metaFmt: "ຜູ້ຕອບ: {name} · ສັນຊາດ: {nat} · ໄລຍະເວລາຕັ້ງຖິ່ນຖານຢູ່ເກົາຫຼີ: {stay}",
+        anon: "ຜູ້ຕອບບໍ່ປະສົງອອກຊື່",
+        unselected: "ບໍ່ໄດ້ເລືອກ",
+        thDim: "ດ້ານການປະເມີນ (ດ້ານລະ 6 ຂໍ້)",
+        thSum: "ຄະແນນປັບຕົວ (/30)",
+        thAvg: "ສະເລ່ຍ (/5.0)",
+        thGrade: "ລະດັບ",
+        thGuide: "ການຕີຄວາມ ແລະ ຄຳແນະນຳ",
+        footLabel: "ຜົນລວມການຮັບມືຄວາມຂັດແຍ້ງ (30 ຂໍ້)",
+        footHigh: "ປັບຕົວຕໍ່ຄວາມຕ່າງທາງວັດທະນະທຳ ແລະ ບົດບາດໄດ້ຢ່າງໃຈເຢັນ ແລະ ໃຊ້ແຫຼ່ງຊ່ວຍເຫຼືອໄດ້ດີ.",
+        footMid: "ຮັບມືຄວາມຂັດແຍ້ງທົ່ວໄປໄດ້ ແຕ່ຄວນເສີມທັກສະການສື່ສານ ແລະ ການຜ່ອນຄາຍອາລົມໃນດ້ານທີ່ຕ່ຳກວ່າ.",
+        footLow: "ມີຄວາມສ່ຽງດ້ານການຫຼີກລ່ຽງ ໂທດຕົນເອງ ຫຼື ອິດເມື່ອຍທາງໃຈສູງ ຄວນຮັບຄຳປຶກສາ ແລະ ຝຶກທັກສະການສື່ສານ.",
+        kpiTotal: "ຄະແນນລວມ / ສະເລ່ຍ",
+        kpiStrong: "ດ້ານທີ່ໝັ້ນຄົງທີ່ສຸດ",
+        kpiWeak: "ດ້ານທີ່ຄວນສະໜັບສະໜູນຮີບດ່ວນ",
+        reportTitle: "ສະຫຼຸບຜົນການປະເມີນຄວາມຂັດແຍ້ງ",
+        strongPrefix: "ຈຸດທີ່ໝັ້ນຄົງ",
+        weakPrefix: "ໜ້າວຽກທີ່ຄວນພັດທະນາຮີບດ່ວນ",
+        csv: "ບັນທຶກ CSV",
+        print: "ພິມ / PDF",
+        footer: "ສູນຄອບຄົວກິມເຈ · ແບບປະເມີນຄວາມຂັດແຍ້ງ ແລະ ການຮັບມື (30 ຂໍ້)",
+        syncSaved: "ບັນທຶກຄຳຕອບລົງ Google Sheets ອັດຕະໂນມັດແລ້ວ.",
+        syncPending: "ຍັງບໍ່ໄດ້ຕັ້ງຄ່າ URL ຂອງ Google Sheets Web App.",
+        syncAlready: "ຄຳຕອບນີ້ຖືກສົ່ງໄປຍັງ Google Sheets ແລ້ວ.",
+        syncErr: "ເກີດຂໍ້ຜິດພາດໃນການສົ່ງຂໍ້ມູນ: ",
+        grades: { high: "ໝັ້ນຄົງດີ", mid: "ຄວນລະວັງ", low: "ສະໜັບສະໜູນຮີບດ່ວນ" }
+      },
+      ja: {
+        koSubLabel: "韓国語原文を併記する",
+        badge: "結婚移住者 葛藤要因・対処コンピテンシー診断 · 5次元 30項目",
+        title: "結婚移住者 葛藤診断および対話・調整アンケート（30項目）",
+        desc: "家庭や地域社会における文化・役割期待の違い、コミュニケーション文脈、葛藤への対処法、情緒的負担、支援資源の活用度を振り返る自己診断です。",
+        name: "氏名 / イニシャル",
+        namePh: "例: 佐藤 / 回答者-01",
+        nat: "国籍",
+        natOtherPh: "国籍を入力してください",
+        stay: "韓国定着期間",
+        progress: "回答進捗",
+        scale: ["1. 全くそう思わない", "2. そう思わない", "3. どちらともいえない", "4. そう思う", "5. 非常にそう思う"],
+        revChip: "逆算採点",
+        missChip: "未回答",
+        warnMissing: "未回答の項目が{rem}件あります（{ids}）。該当の項目へ移動しました。",
+        submit: "結果と診断レポートを見る",
+        reset: "すべてリセット",
+        resBadge: "葛藤診断結果レポート",
+        resTitle: "葛藤対処・調整 5次元結果表",
+        metaFmt: "回答者: {name} · 国籍: {nat} · 韓国定着期間: {stay}",
+        anon: "匿名回答者",
+        unselected: "未選択",
+        thDim: "葛藤診断次元（各6項目）",
+        thSum: "調整点（/30）",
+        thAvg: "平均（/5.0）",
+        thGrade: "水準",
+        thGuide: "次元別の解釈と実践提案",
+        footLabel: "全体葛藤対処総合（30項目）",
+        footHigh: "文化・役割の違いや誤解を落ち着いて調整し、支援資源を健全に活用できる状態です。",
+        footMid: "日常的な葛藤には対応できていますが、低い次元での対話スキルや気分転換が役立ちます。",
+        footLow: "葛藤時の回避・自責・情緒的消耗が大きくなりやすいため、個別相談や対話コーチングの活用をおすすめします。",
+        kpiTotal: "総合点 / 平均",
+        kpiStrong: "最も安定している次元",
+        kpiWeak: "優先的に支援したい次元",
+        reportTitle: "葛藤診断サマリー",
+        strongPrefix: "安定している強み",
+        weakPrefix: "優先課題",
+        csv: "CSV保存",
+        print: "印刷 / PDF保存",
+        footer: "金堤市家族センター · 結婚移住者 葛藤要因・対処診断（30項目）",
+        syncSaved: "回答がGoogleスプレッドシートに自動記録されました。",
+        syncPending: "Google スプレッドシート Web アプリ URL が未設定です。",
+        syncAlready: "この回答はすでにGoogleスプレッドシートに送信済みです。",
+        syncErr: "送信エラー: ",
+        grades: { high: "安定・良好", mid: "普通・注意", low: "集中支援" }
+      },
+      tl: {
+        koSubLabel: "Ipakita ang orihinal na Korean",
+        badge: "Pagsusuri sa Alitan at Kakayahang Tumugon · 5 Dimensyon 30 Aytem",
+        title: "Sarbey sa Pagsusuri ng Alitan at Pag-aayos ng Komunikasyon (30 Aytem)",
+        desc: "Self-assessment tungkol sa pagkakaiba ng inaasahang kultura at papel, konteksto ng usapan, pagharap sa alitan, emosyonal na bigat, at paggamit ng suporta.",
+        name: "Pangalan / Inisyal",
+        namePh: "Hal: Maria / Kalahok-01",
+        nat: "Nasyonalidad",
+        natOtherPh: "Ilagay ang nasyonalidad",
+        stay: "Tagal ng Paninirahan sa Korea",
+        progress: "Progreso sa Pagsagot",
+        scale: ["1. Lubos na hindi sumasang-ayon", "2. Hindi sumasang-ayon", "3. Katamtaman", "4. Sumasang-ayon", "5. Lubos na sumasang-ayon"],
+        revChip: "Reverse Score",
+        missChip: "Walang sagot",
+        warnMissing: "May {rem} aytem pang hindi nasasagutan ({ids}). Inilipat ka sa susunod na walang sagot.",
+        submit: "Tingnan ang Resulta at Ulat",
+        reset: "I-reset Lahat",
+        resBadge: "Ulat ng Pagsusuri sa Alitan",
+        resTitle: "Resulta ng 5 Dimensyon sa Pagharap at Pag-aayos ng Alitan",
+        metaFmt: "Kalahok: {name} · Nasyonalidad: {nat} · Tagal sa Korea: {stay}",
+        anon: "Hindi nagpakilala",
+        unselected: "Walang napili",
+        thDim: "Dimensyon (6 aytem bawat isa)",
+        thSum: "Puntos (/30)",
+        thAvg: "Avg (/5.0)",
+        thGrade: "Antas",
+        thGuide: "Paliwanag at Gabay sa Pagsasanay",
+        footLabel: "Kabuuang Pagharap sa Alitan (30 aytem)",
+        footHigh: "Mahinahong naaayos ang pagkakaiba sa kultura at papel at nagagamit nang maayos ang suporta.",
+        footMid: "Nakakayanan ang pang-araw-araw na alitan ngunit makatutulong ang pagpapabuti ng usapan sa mas mababang bahagi.",
+        footLow: "Mataas ang pag-iwas, paninisi sa sarili, o pagkapagod ng loob; inirerekomenda ang counseling at gabay.",
+        kpiTotal: "Kabuuang Puntos / Avg",
+        kpiStrong: "Pinakamatatag na Dimensyon",
+        kpiWeak: "Unahin sa Suporta",
+        reportTitle: "Buod ng Pagsusuri sa Alitan",
+        strongPrefix: "Matatag na Kalakasan",
+        weakPrefix: "Prayoridad na Gawain",
+        csv: "I-save ang CSV",
+        print: "I-print / PDF",
+        footer: "Gimje Family Center · Pagsusuri sa Alitan at Kakayahang Tumugon (30 Aytem)",
+        syncSaved: "Awtomatikong naitala ang sagot sa Google Sheets.",
+        syncPending: "Hindi pa nakatakda ang URL ng Google Sheets Web App.",
+        syncAlready: "Naipadala na ang sagot na ito sa Google Sheets.",
+        syncErr: "Babala sa pagpapadala: ",
+        grades: { high: "Matatag", mid: "Bantayan", low: "Prayoridad na Suporta" }
+      },
+      zh: {
+        koSubLabel: "同时显示韩语原文",
+        badge: "结婚移民者冲突因素与应对能力评估 · 5维度 30题",
+        title: "结婚移民者冲突诊断与沟通协调问卷（30题）",
+        desc: "用于了解在家庭与社区中遇到的文化与角色期望差异、沟通语境、冲突应对方式、情绪负担及支持资源利用情况的自评量表。",
+        name: "姓名 / 缩写",
+        namePh: "例如：李明 / 参与者-01",
+        nat: "国籍",
+        natOtherPh: "请输入国籍",
+        stay: "在韩定居时间",
+        progress: "作答进度",
+        scale: ["1. 非常不同意", "2. 不同意", "3. 一般", "4. 同意", "5. 非常同意"],
+        revChip: "反向折算",
+        missChip: "未作答",
+        warnMissing: "还有 {rem} 道题未作答（{ids}），已为您定位到未作答题目。",
+        submit: "查看结果与诊断报告",
+        reset: "全部重置",
+        resBadge: "冲突诊断结果报告",
+        resTitle: "冲突应对与协调 5维度结果表",
+        metaFmt: "参与者：{name} · 国籍：{nat} · 在韩定居时间：{stay}",
+        anon: "匿名参与者",
+        unselected: "未选择",
+        thDim: "评估维度（各6题）",
+        thSum: "协调分（/30）",
+        thAvg: "均分（/5.0）",
+        thGrade: "水平",
+        thGuide: "维度解读与行动建议",
+        footLabel: "整体冲突应对综合（30题）",
+        footHigh: "能够沉着协调文化与角色差异及误解，并善于利用支持资源。",
+        footMid: "能够应对日常冲突，但在较弱维度上仍需加强沟通技巧与情绪调适。",
+        footLow: "冲突中回避、自责或情绪耗竭风险较高，建议优先衔接个别咨询与沟通辅导。",
+        kpiTotal: "总分 / 均分",
+        kpiStrong: "最稳健维度",
+        kpiWeak: "优先支持维度",
+        reportTitle: "冲突诊断综合摘要",
+        strongPrefix: "稳健优势",
+        weakPrefix: "优先课题",
+        csv: "保存 CSV",
+        print: "打印 / 保存 PDF",
+        footer: "金堤市家庭中心 · 结婚移民者冲突因素与应对能力评估（30题）",
+        syncSaved: "作答数据已自动记录至 Google 表格。",
+        syncPending: "尚未配置 Google 表格 Web 应用链接。",
+        syncAlready: "当前作答已记录至 Google 表格。",
+        syncErr: "同步提示：",
+        grades: { high: "稳健良好", mid: "一般关注", low: "重点支持" }
+      }
+    };
+
+    const DIMENSIONS = [
+      {
+        key: "role",
+        short: { ko: "문화·역할 조율", vi: "Điều hòa vai trò", km: "សម្របតួនាទី", th: "ปรับบทบาท", lo: "ປັບບົດບາດ", ja: "役割調整", tl: "Pag-aayos ng Papel", zh: "角色协调" },
+        name: {
+          ko: "1. 문화·역할 기대 조율 (Cultural & Role Expectation)",
+          vi: "1. Điều hòa kỳ vọng văn hóa — vai trò",
+          km: "១. ការសម្របសម្រួលការរំពឹងទុកវប្បធម៌ និងតួនាទី",
+          th: "1. การปรับความคาดหวังทางวัฒนธรรมและบทบาท",
+          lo: "1. ການປັບຄວາມຄາດຫວັງທາງວັດທະນະທຳ ແລະ ບົດບາດ",
+          ja: "1. 文化・役割期待の調整",
+          tl: "1. Cultural & Role Expectation",
+          zh: "1. 文化与角色期望协调"
+        },
+        caption: {
+          ko: "명절·가사·양육·예절 기준 차이에서 비롯되는 갈등과 조율 정도",
+          vi: "Mức độ mâu thuẫn và điều hòa khi khác biệt về lễ Tết, việc nhà, nuôi dạy con, lễ nghi",
+          km: "កម្រិតនៃជម្លោះ និងការសម្របសម្រួលលើពិធីបុណ្យ ការងារផ្ទះ ការចិញ្ចឹមកូន និងសុជីវធម៌",
+          th: "ระดับความขัดแย้งและการปรับตัวจากความต่างเรื่องเทศกาล งานบ้าน การเลี้ยงลูก และมารยาท",
+          lo: "ລະດັບຄວາມຂັດແຍ້ງ ແລະ ການປັບຕົວຈາກຄວາມຕ່າງເລື່ອງບຸນ ວຽກເຮືອນ ການລ້ຽງລູກ ແລະ ມາລະຍາດ",
+          ja: "名節・家事・子育て・礼儀の基準差による葛藤と調整の度合い",
+          tl: "Alitan at pag-aayos sa tradisyon, gawaing-bahay, pagpapalaki ng anak, at kaugalian",
+          zh: "因节日、家务、养育及礼节标准差异产生的冲突与协调程度"
+        },
+        guide: {
+          ko: {
+            high: "가정 내 명절·가사·양육·예절 기준 차이를 큰 마찰 없이 존중하며 조율하는 힘이 안정적입니다.",
+            mid: "일상 기준은 맞추어 가고 있으나, 행사나 양육·가족 역할 기대가 겹칠 때 서운함이 쌓일 수 있습니다.",
+            low: "한국 가정의 기대 규범과 본인의 기준 사이에서 역할 충돌이 크게 나타납니다. 부부·가족 공동 대화 및 상담 연계를 권합니다."
+          },
+          vi: {
+            high: "Điều hòa êm đẹp và tôn trọng sự khác biệt về lễ Tết, việc nhà, nuôi dạy con và lễ nghi trong gia đình.",
+            mid: "Thích nghi được sinh hoạt thường ngày nhưng dễ chạnh lòng khi kỳ vọng về sự kiện hay vai trò khác nhau.",
+            low: "Mâu thuẫn vai trò giữa kỳ vọng gia đình và chuẩn mực cá nhân khá rõ; nên tham gia tư vấn và đối thoại gia đình."
+          },
+          km: {
+            high: "សម្របសម្រួល និងគោរពភាពខុសគ្នាលើពិធីបុណ្យ ការងារផ្ទះ ការចិញ្ចឹមកូន និងសុជីវធម៌បានល្អ។",
+            mid: "សម្របខ្លួនប្រចាំថ្ងៃបាន ប៉ុន្តែអាចអន់ចិត្តពេលការរំពឹងទុកលើតួនាទី ឬពិធីផ្សេងៗខុសគ្នា។",
+            low: "មានការប៉ះទង្គិចតួនាទីច្រើន គួរភ្ជាប់ការប្រឹក្សា និងការសន្ទនារួមគ្នាក្នុងគ្រួសារ។"
+          },
+          th: {
+            high: "ปรับตัวและเคารพความต่างเรื่องเทศกาล งานบ้าน การเลี้ยงลูก และมารยาทในครอบครัวได้ดี",
+            mid: "ปรับตัวในชีวิตประจำวันได้ แต่บางครั้งอาจน้อยใจเมื่อความคาดหวังเรื่องบทบาทหรือกิจกรรมไม่ตรงกัน",
+            low: "มีความขัดแย้งด้านบทบาทค่อนข้างมาก ควรเชื่อมโยงการให้คำปรึกษาและการพูดคุยร่วมกันในครอบครัว"
+          },
+          lo: {
+            high: "ປັບຕົວ ແລະ ເຄົາລົບຄວາມຕ່າງເລື່ອງບຸນ ວຽກເຮືອນ ການລ້ຽງລູກ ແລະ ມາລະຍາດໃນຄອບຄົວໄດ້ດີ.",
+            mid: "ປັບຕົວໃນຊີວິດປະຈຳວັນໄດ້ ແຕ່ບາງຄັ້ງອາດນ້ອຍໃຈເມື່ອຄວາມຄາດຫວັງເລື່ອງບົດບາດ ຫຼື ກິດຈະກຳບໍ່ຕົງກັນ.",
+            low: "ມີຄວາມຂັດແຍ້ງດ້ານບົດບາດຂ້ອນຂ້າງຫຼາຍ ຄວນເຊື່ອມໂຍງການໃຫ້ຄຳປຶກສາ ແລະ ການສົນທະນາຮ່ວມກັນໃນຄອບຄົວ."
+          },
+          ja: {
+            high: "家庭内の名節・家事・子育て・礼儀の違いを大きな摩擦なく尊重し調整できています。",
+            mid: "日常の基準は合わせていますが、行事や役割期待が重なるときに寂しさが溜まることがあります。",
+            low: "家庭の期待と自身の基準の間で役割葛藤が大きくなっています。家族対話や相談支援の活用をおすすめします。"
+          },
+          tl: {
+            high: "Maayos na naiaangkop at iginagalang ang pagkakaiba sa tradisyon, gawaing-bahay, at pagpapalaki ng anak.",
+            mid: "Umaangkop sa araw-araw ngunit maaaring magtampo kapag magkaiba ang inaasahan sa papel o okasyon.",
+            low: "Malinaw ang banggaan ng papel; makatutulong ang pag-uusap ng pamilya at counseling."
+          },
+          zh: {
+            high: "能够较好地尊重并协调家庭内节日、家务、养育及礼仪标准的差异。",
+            mid: "日常生活能够适应，但在活动或角色期望不一致时可能积累委屈。",
+            low: "家庭期望与个人标准之间存在较明显角色冲突，建议结合家庭沟通与咨询支持。"
+          }
+        }
+      },
+      {
+        key: "comm",
+        short: { ko: "소통·맥락 명료", vi: "Giao tiếp rõ ràng", km: "ទំនាក់ទំនងច្បាស់", th: "การสื่อสารชัดเจน", lo: "ການສື່ສານຊັດເຈນ", ja: "対話・文脈明確", tl: "Malinaw na Usapan", zh: "沟通与语境清晰" },
+        name: {
+          ko: "2. 소통·맥락 해석 명료성 (Communication & Context)",
+          vi: "2. Sự rõ ràng trong giao tiếp & hiểu ngữ cảnh",
+          km: "២. ភាពច្បាស់លាស់នៃការសន្ទនា និងបរិបទ",
+          th: "2. ความชัดเจนในการสื่อสารและการตีความบริบท",
+          lo: "2. ຄວາມຊັດເຈນໃນການສື່ສານ ແລະ ການຕີຄວາມສະພາບການ",
+          ja: "2. 対話・文脈解釈の明確さ",
+          tl: "2. Communication & Context Clarity",
+          zh: "2. 沟通与语境理解清晰度"
+        },
+        caption: {
+          ko: "말투·뉘앙스·간접화법 오해와 확인 질문을 통한 의미 맞추기 정도",
+          vi: "Mức độ hiểu lầm do ngữ điệu, sắc thái và việc đặt câu hỏi xác nhận để làm rõ ý",
+          km: "ការយល់ច្រឡំដោយសារសំឡេង ឬអត្ថន័យបង្កប់ និងការសួរបញ្ជាក់ឱ្យច្បាស់",
+          th: "ความเข้าใจผิดจากน้ำเสียง นัยแฝง และการตั้งคำถามยืนยันเพื่อปรับความเข้าใจให้ตรงกัน",
+          lo: "ຄວາມເຂົ້າໃຈຜິດຈາກນ້ຳສຽງ ນ័យແຝງ ແລະ ການຕັ້ງຄຳຖາມຢືນຢັນເພື່ອປັບຄວາມເຂົ້າໃຈໃຫ້ຕົງກັນ.",
+          ja: "口調・ニュアンスの誤解や確認質問による意味すり合わせの度合い",
+          tl: "Maling akala sa tono o pahiwatig at paglilinaw sa pamamagitan ng tanong",
+          zh: "语气、委婉表达引起的误解及通过确认提问对齐意思的程度"
+        },
+        guide: {
+          ko: {
+            high: "말투나 뉘앙스 차이로 오해가 생겨도 지레짐작하지 않고 확인 질문으로 의미를 차분히 맞춰갑니다.",
+            mid: "일상 대화는 가능하나 긴장되거나 에둘러 말하는 상황에서는 오해가 생길 수 있습니다.",
+            low: "말투·눈치 해석과 언어 표현의 어려움으로 오해와 답답함이 잦습니다. 확인 질문 연습과 통·번역 지원을 권합니다."
+          },
+          vi: {
+            high: "Không vội suy đoán khi có khác biệt ngữ điệu mà bình tĩnh hỏi lại để làm rõ ý.",
+            mid: "Giao tiếp thường ngày ổn nhưng dễ hiểu lầm khi căng thẳng hoặc nói vòng vo.",
+            low: "Thường gặp hiểu lầm và bức bối do ngữ điệu, ý tứ và diễn đạt; nên luyện câu hỏi xác nhận và hỗ trợ phiên dịch."
+          },
+          km: {
+            high: "មិនទាយទុកមុនពេលមានការយល់ច្រឡំ តែសួរបញ្ជាក់ដើម្បីឱ្យយល់ត្រូវគ្នាដោយស្ងប់ស្ងាត់។",
+            mid: "សន្ទនាប្រចាំថ្ងៃបាន ប៉ុន្តែអាចយល់ច្រឡំពេលតានតឹង ឬនិយាយបញ្ឆិតបញ្ឆៀង។",
+            low: "ងាយមានការយល់ច្រឡំ និងតឹងទ្រូងដោយសារភាសា និងការស្មាន គួរហ្វឹកសួរបញ្ជាក់ និងប្រើជំនួយបកប្រែ។"
+          },
+          th: {
+            high: "ไม่ด่วนสรุปเมื่อเกิดความเข้าใจผิด แต่มักถามยืนยันเพื่อปรับความเข้าใจให้ตรงกันอย่างใจเย็น",
+            mid: "สื่อสารทั่วไปได้ดี แต่เมื่อตึงเครียดหรือพูดอ้อมๆ อาจเข้าใจคลาดเคลื่อนได้",
+            low: "มักเกิดความเข้าใจผิดและอึดอัดจากน้ำเสียงหรือภาษา ควรฝึกถามยืนยันและใช้บริการล่ามช่วย"
+          },
+          lo: {
+            high: "ບໍ່ດ່ວນສະຫຼຸບເມື່ອເກີດຄວາມເຂົ້າໃຈຜິດ ແຕ່ມັກຖາມຢືນຢັນເພື່ອປັບຄວາມເຂົ້າໃຈໃຫ້ຕົງກັນຢ່າງໃຈເຢັນ.",
+            mid: "ສື່ສານທົ່ວໄປໄດ້ດີ ແຕ່ເມື່ອຕຶງຄຽດ ຫຼື ເວົ້າອ້ອມໆ ອາດເຂົ້າໃຈຄາດເຄື່ອນໄດ້.",
+            low: "ມັກເກີດຄວາມເຂົ້າໃຈຜິດ ແລະ ອຶດອັດຈາກນ້ຳສຽງ ຫຼື ພາສາ ຄວນຝຶກຖາມຢືນຢັນ ແລະ ໃຊ້ບໍລິການແປພາສາຊ່ວຍ."
+          },
+          ja: {
+            high: "口調やニュアンスの違いで誤解が起きても思い込まず、確認質問で意味を落ち着いてすり合わせています。",
+            mid: "日常会話はできますが、緊張時や遠回しな表現では誤解が生じる余地があります。",
+            low: "口調や察しの解釈、言語表現の難しさから誤解やもどかしさが起きやすい状態です。確認質問や通訳支援をご活用ください。"
+          },
+          tl: {
+            high: "Hindi agad nanghuhula at mahinahong nagtatanong upang linawin ang kahulugan kapag may hindi pagkakaunawaan.",
+            mid: "Maayos ang karaniwang usapan ngunit maaaring magkaunawaan nang mali kapag tensyonado o nagpapahiwatig.",
+            low: "Madalas ang maling akala at bigat sa pagpapahayag; makatutulong ang paglilinaw at suporta sa pagsasalin."
+          },
+          zh: {
+            high: "遇到语气或表达差异时不易主观臆断，善于通过确认提问冷静对齐彼此意思。",
+            mid: "日常交流尚可，但在紧张或委婉表达情境下仍可能产生误解。",
+            low: "因语气揣测与语言表达受限而较易产生误解与郁闷，建议练习确认提问并借助翻译支持。"
+          }
+        }
+      },
+      {
+        key: "coping",
+        short: { ko: "건설적 대처", vi: "Ứng phó tích cực", km: "ដោះស្រាយស្ថាបនា", th: "รับมือเชิงสร้างสรรค์", lo: "ຮັບມືແບບສ້າງສັນ", ja: "建設的対処", tl: "Maayos na Pagtugon", zh: "建设性应对" },
+        name: {
+          ko: "3. 갈등 대처 및 조율 성향 (Conflict Coping Style)",
+          vi: "3. Xu hướng ứng phó & điều hòa xung đột",
+          km: "៣. ទំនោរនៃការដោះស្រាយ និងសម្របសម្រួលជម្លោះ",
+          th: "3. แนวทางการรับมือและคลี่คลายความขัดแย้ง",
+          lo: "3. ແນວທາງການຮັບມື ແລະ ຄີ່ຄາຍຄວາມຂັດແຍ້ງ",
+          ja: "3. 葛藤対処および調整の傾向",
+          tl: "3. Conflict Coping Style",
+          zh: "3. 冲突应对与协调倾向"
+        },
+        caption: {
+          ko: "회피·참다 폭발·경직 대신 차분한 진정과 현실적 타협점을 찾는 정도",
+          vi: "Khả năng bình tĩnh lại và tìm điểm thỏa hiệp thực tế thay vì né tránh, dồn nén bùng nổ hoặc cứng nhắc",
+          km: "ការស្ងប់ស្ងាត់ និងរកចំណុចសម្របសម្រួលជាក់ស្តែង ជំនួសឱ្យការគេចវេះ ទ្រាំផ្ទុះ ឬរឹងត្អឹង",
+          th: "การสงบอารมณ์และหาจุดประนีประนอมที่ทำได้จริง แทนการหลีกเลี่ยง อดทนจนระเบิด หรือยึดติด",
+          lo: "ການສະຫງົບອາລົມ ແລະ ຫາຈຸດປະນີປະນອມທີ່ເຮັດໄດ້ຈິງ ແທນການຫຼີກລ່ຽງ ອົດທົນຈົນລະເບີດ ຫຼື ຍຶດຕິດ.",
+          ja: "回避・我慢の蓄積・硬化ではなく、落ち着いて現実的な妥協点を探る度合い",
+          tl: "Paghahanap ng makatotohanang kompromiso sa halip na pag-iwas o pag-iipon ng sama ng loob",
+          zh: "在冲突中平复情绪并寻求现实折中，而非回避、忍气吞声后爆发或僵持的程度"
+        },
+        guide: {
+          ko: {
+            high: "갈등 시 대화를 닫거나 몰아붙이지 않고, 감정을 가라앉힌 뒤 현실적인 타협점을 잘 찾습니다.",
+            mid: "타협하려는 의지는 있으나, 서운함을 혼자 참다가 지치거나 대화를 미룰 때가 있습니다.",
+            low: "갈등 상황에서 문을 닫고 혼자 삭이거나 감정적으로 날카롭게 부딪히는 패턴이 나타나기 쉽습니다. 대화 코칭을 권합니다."
+          },
+          vi: {
+            high: "Giữ bình tĩnh và tìm điểm thỏa hiệp thực tế thay vì đóng lòng hoặc gay gắt khi xung đột.",
+            mid: "Có ý muốn thỏa hiệp nhưng đôi khi tự nhịn đến mệt mỏi hoặc trì hoãn cuộc trò chuyện.",
+            low: "Dễ khép lòng tự chịu đựng hoặc căng thẳng gay gắt khi xung đột; nên tham gia huấn luyện kỹ năng đối thoại."
+          },
+          km: {
+            high: "រំងាប់អារម្មណ៍ និងស្វែងរកចំណុចសម្របសម្រួលជាក់ស្តែង ជំនួសឱ្យការបិទទ្វារចិត្ត។",
+            mid: "មានបំណងសម្របសម្រួល ប៉ុន្តែជួនកាលអត់ធ្មត់រហូតហត់ ឬពន្យារពេលជជែក។",
+            low: "ងាយបិទការសន្ទនា ទ្រាំតែម្នាក់ឯង ឬប៉ះទង្គិចខ្លាំង គួរហ្វឹកហាត់វិធីសន្ទនាដោះស្រាយ។"
+          },
+          th: {
+            high: "สงบสติอารมณ์และหาทางออกที่สมดุลร่วมกันได้ดี โดยไม่ปิดกั้นหรือปะทะด้วยอารมณ์รุนแรง",
+            mid: "อยากประนีประนอม แต่บางครั้งอดทนสะสมจนล้าหรือผัดผ่อนการพูดคุย",
+            low: "มักปิดการสนทนา เก็บไว้คนเดียว หรือเผชิญหน้าอย่างตึงเครียด ควรฝึกทักษะการสื่อสารเพื่อคลี่คลายปัญหา"
+          },
+          lo: {
+            high: "ສະຫງົບສະຕິອາລົມ ແລະ ຫາທາງອອກທີ່ສົມດຸນຮ່ວມກັນໄດ້ດີ ໂດຍບໍ່ປິດກັ້ນ ຫຼື ປະທະດ້ວຍອາລົມຮຸນແຮງ.",
+            mid: "ຢາກປະນີປະນອມ ແຕ່ບາງຄັ້ງອົດທົນສະສົມຈົນລ້າ ຫຼື ຜັດຜ່ອນການສົນທະນາ.",
+            low: "ມັກປິດການສົນທະນາ ເກັບໄວ້ຄົນດຽວ ຫຼື ປະເຊີນໜ້າຢ່າງຕຶງຄຽດ ຄວນຝຶກທັກສະການສື່ສານເພື່ອຄີ່ຄາຍບັນຫາ."
+          },
+          ja: {
+            high: "感情を落ち着かせた上で現実的な妥協点を探すことができ、対話を閉ざしにくいです。",
+            mid: "歩み寄ろうとする気持ちはありますが、我慢を重ねて疲れたり話し合いを先延ばしにしたりすることがあります。",
+            low: "心を閉ざして抱え込んだり感情的にぶつかったりする傾向が見られます。対話トレーニングの活用をおすすめします。"
+          },
+          tl: {
+            high: "Pinapakalma ang sarili at nakakahanap ng makatotohanang kompromiso nang hindi sinasara ang usapan.",
+            mid: "Nais magkasundo ngunit minsan ay tinitiis hanggang mapagod o ipinagpapaliban ang pag-uusap.",
+            low: "Madaling manahimik nang mag-isa o maging matalim ang usapan; makatutulong ang gabay sa pakikipag-usap."
+          },
+          zh: {
+            high: "能够在平复情绪后寻求切实可行的折中方案，不易封闭对话或情绪化对抗。",
+            mid: "有协商意愿，但有时会因过度忍耐而疲惫或推迟沟通。",
+            low: "冲突中较易封闭自我、独自承受或激烈摩擦，建议通过沟通辅导建立健康应对方式。"
+          }
+        }
+      },
+      {
+        key: "emotion",
+        short: { ko: "정서 회복탄력", vi: "Phục hồi cảm xúc", km: "ស្ដារអារម្មណ៍", th: "ฟื้นฟูอารมณ์", lo: "ຟື້ນຟູອາລົມ", ja: "情緒回復力", tl: "Pagbawi ng Loob", zh: "情绪恢复力" },
+        name: {
+          ko: "4. 갈등 스트레스 완충 및 정서 회복력 (Emotional Resilience)",
+          vi: "4. Giảm căng thẳng xung đột & phục hồi cảm xúc",
+          km: "៤. ការកាត់បន្ថយសម្ពាធជម្លោះ និងស្ដារអារម្មណ៍",
+          th: "4. การผ่อนคลายความเครียดและการฟื้นฟูอารมณ์",
+          lo: "4. ການຜ່ອນຄາຍຄວາມຄຽດ ແລະ ການຟື້ນຟູອາລົມ",
+          ja: "4. 葛藤ストレス緩衝・情緒回復力",
+          tl: "4. Emotional Resilience in Conflict",
+          zh: "4. 冲突压力缓冲与情绪恢复力"
+        },
+        caption: {
+          ko: "갈등 후 자책·불안·신체 피로를 줄이고 일상 리듬을 회복하는 정도",
+          vi: "Mức độ giảm tự trách, lo âu, mệt mỏi thể chất và nhanh chóng lấy lại nhịp sống sau xung đột",
+          km: "កម្រិតនៃការកាត់បន្ថយការទោសខ្លួនឯង ការថប់បារម្ភ ភាពនឿយហត់ និងវិលរកភាពប្រក្រតី",
+          th: "ระดับการลดความรู้สึกโทษตัวเอง ความกังวล ความล้าทางกาย และฟื้นฟูจังหวะชีวิตหลังความขัดแย้ง",
+          lo: "ລະດັບການຫຼຸດຄວາມຮູ້ສຶກໂທດຕົນເອງ ຄວາມກັງວົນ ຄວາມລ້າທາງກາຍ ແລະ ຟື້ນຟູຈັງຫວະຊີວິດຫຼັງຄວາມຂັດແຍ້ງ.",
+          ja: "葛藤後の自責・不安・体調不良を抑え、日常のリズムを回復する度合い",
+          tl: "Pag-iwas sa labis na paninisi sa sarili at mabilis na pagbabalik sa normal na gawain",
+          zh: "减少冲突后自责、焦虑与身体疲惫，并恢复日常节奏的能力"
+        },
+        guide: {
+          ko: {
+            high: "갈등이 있어도 자신을 과도하게 탓하지 않으며 마음을 다독이고 일상의 리듬을 비교적 빨리 되찾습니다.",
+            mid: "일상을 유지하려 노력하지만 갈등이 반복될 때 수면·기분·긴장에 피로가 쌓일 수 있습니다.",
+            low: "갈등 후 자책감, 불안, 신체적 피로가 오래 지속됩니다. 자책 줄이기와 1:1 정서상담 연계를 우선 권장합니다."
+          },
+          vi: {
+            high: "Không tự trách bản thân quá mức và nhanh chóng lấy lại nhịp sống thường ngày sau xung đột.",
+            mid: "Cố gắng giữ nhịp sống nhưng dễ mệt mỏi về giấc ngủ và tâm trạng nếu xung đột lặp lại.",
+            low: "Tự trách, lo âu và mệt mỏi kéo dài sau xung đột; nên ưu tiên giảm tự trách và hỗ trợ tham vấn tâm lý."
+          },
+          km: {
+            high: "មិនទោសខ្លួនឯងហួសហេតុ និងវិលរកជីវិតប្រចាំថ្ងៃបានឆាប់បន្ទាប់ពីជម្លោះ។",
+            mid: "ព្យាយាមរក្សាជីវិតប្រចាំថ្ងៃ ប៉ុន្តែអាចហត់នឿយផ្លូវចិត្ត និងការគេងបើជម្លោះកើតឡើងញឹកញាប់។",
+            low: "មានការទោសខ្លួនឯង ថប់បារម្ភ និងហត់នឿយយូរ គួរទទួលការប្រឹក្សាផ្លូវចិត្តជាអាទិភាព។"
+          },
+          th: {
+            high: "ไม่โทษตัวเองรุนแรงเกินไป และกลับสู่จังหวะชีวิตประจำวันได้ค่อนข้างเร็วหลังความขัดแย้ง",
+            mid: "พยายามรักษากิจวัตรได้ แต่หากขัดแย้งซ้ำๆ อาจล้าด้านการนอนหลับและอารมณ์",
+            low: "รู้สึกโทษตัวเอง กังวล หรือล้าทางกายยาวนาน ควรเน้นลดการโทษตัวเองและรับคำปรึกษาด้านจิตใจ"
+          },
+          lo: {
+            high: "ບໍ່ໂທດຕົນເອງຮຸນແຮງເກີນໄປ ແລະ ກັບສູ່ຈັງຫວະຊີວິດປະຈຳວັນໄດ້ຂ້ອນຂ້າງໄວຫຼັງຄວາມຂັດແຍ້ງ.",
+            mid: "ພະຍາຍາມຮັກສາກິດຈະວັດໄດ້ ແຕ່ຫາກຂັດແຍ້ງຊ້ຳໆ ອາດລ້າດ້ານການນອນຫຼັບ ແລະ ອາລົມ.",
+            low: "ຮູ້ສຶກໂທດຕົນເອງ ກັງວົນ ຫຼື ລ້າທາງກາຍຍາວນານ ຄວນເນັ້ນຫຼຸດການໂທດຕົນເອງ ແລະ ຮັບຄຳປຶກສາດ້ານຈິດໃຈ."
+          },
+          ja: {
+            high: "葛藤があっても自分を過度に責めず、気持ちを整えて日常のリズムを比較的早く取り戻せています。",
+            mid: "日常を保とうと努めていますが、葛藤が続くと睡眠や気分に疲れが出やすい傾向があります。",
+            low: "葛藤後の自責感や不安・体調への影響が長引きやすい状態です。自己否定を止め、休息と相談支援を優先してください。"
+          },
+          tl: {
+            high: "Hindi labis na sinisisi ang sarili at mabilis nakakabawi ng lakas ng loob pagkatapos ng alitan.",
+            mid: "Sinisikap ipagpatuloy ang araw-araw ngunit napapagod ang isip at tulog kapag paulit-ulit ang alitan.",
+            low: "Matagal ang paninisi sa sarili at pagkabalisa; unahin ang pahinga at emosyonal na suporta."
+          },
+          zh: {
+            high: "冲突后不会过度自责，能够自我安抚并较快恢复日常心理与生活节奏。",
+            mid: "努力维持日常生活，但冲突反复时容易出现睡眠或情绪疲惫。",
+            low: "冲突后自责、焦虑与身心紧张持续较久，请停止自我苛责并优先寻求休息与心理支持。"
+          }
+        }
+      },
+      {
+        key: "resource",
+        short: { ko: "해결·자원 활용", vi: "Nguồn lực hỗ trợ", km: "ធនធានដោះស្រាយ", th: "การใช้แหล่งสนับสนุน", lo: "ການໃຊ້ແຫຼ່ງຊ່ວຍເຫຼືອ", ja: "解決意欲・資源活用", tl: "Suporta at Solusyon", zh: "解决与资源利用" },
+        name: {
+          ko: "5. 갈등 해결 의지 및 지지 자원 활용 (Resolution & Support Resources)",
+          vi: "5. Ý chí giải quyết & Sử dụng nguồn lực hỗ trợ",
+          km: "៥. ឆន្ទៈដោះស្រាយ និងការប្រើប្រាស់ធនធានគាំទ្រ",
+          th: "5. ความตั้งใจคลี่คลายปัญหาและการใช้แหล่งสนับสนุน",
+          lo: "5. ຄວາມຕັ້ງໃຈແກ້ໄຂບັນຫາ ແລະ ການໃຊ້ແຫຼ່ງຊ່ວຍເຫຼືອ",
+          ja: "5. 葛藤解決意欲および支援資源の活用",
+          tl: "5. Resolution Readiness & Support Resources",
+          zh: "5. 解决意愿与支持资源利用"
+        },
+        caption: {
+          ko: "관계 회복 의지와 더불어 가족센터·상담·통번역 등 외부 자원을 활용하는 힘",
+          vi: "Mong muốn hàn gắn quan hệ và chủ động tìm sự hỗ trợ từ trung tâm gia đình, tư vấn",
+          km: "បំណងផ្សះផ្សាទំនាក់ទំនង និងការស្វែងរកជំនួយពីមជ្ឈមណ្ឌលគ្រួសារ ឬអ្នកប្រឹក្សា",
+          th: "ความตั้งใจฟื้นฟูความสัมพันธ์และการขอรับความช่วยเหลือจากศูนย์ครอบครัวหรือผู้เชี่ยวชาญ",
+          lo: "ຄວາມຕັ້ງໃຈຟື້ນຟູຄວາມສຳພັນ ແລະ ການຂໍຮັບຄວາມຊ່ວຍເຫຼືອຈາກສູນຄອບຄົວ ຫຼື ຜູ້ຊ່ຽວຊານ",
+          ja: "関係修復への意欲とともに、家族センター・相談・通訳など外部資源を活用する力",
+          tl: "Pagnanais na ayusin ang relasyon at paggamit ng tulong mula sa family center o counselor",
+          zh: "修复关系的意愿以及善用家庭中心、咨询、翻译等外部支持资源的能力"
+        },
+        guide: {
+          ko: {
+            high: "관계를 회복하려는 의지가 분명하며, 혼자 끌어안지 않고 가족센터 상담·통번역·교육 자원을 적절히 활용합니다.",
+            mid: "해결하고 싶은 마음은 있으나, 막상 어디에 어떻게 도움을 청할지 망설여질 때가 있습니다.",
+            low: "갈등을 혼자 감내해야 한다는 부담이 큽니다. 김제시가족센터 상담·통번역·가족교육 자원을 편하게 활용해 보세요."
+          },
+          vi: {
+            high: "Có tinh thần hàn gắn quan hệ và biết tận dụng sự hỗ trợ từ trung tâm gia đình, tư vấn, thông dịch.",
+            mid: "Mong muốn giải quyết vấn đề nhưng đôi khi còn ngần ngại chưa biết tìm hỗ trợ ở đâu.",
+            low: "Có xu hướng tự chịu đựng một mình; hãy coi Trung tâm Gia đình Gimje là điểm tựa an toàn để chia sẻ."
+          },
+          km: {
+            high: "មានឆន្ទៈផ្សះផ្សាទំនាក់ទំនង និងចេះប្រើប្រាស់សេវាប្រឹក្សា ឬបកប្រែរបស់មជ្ឈមណ្ឌលគ្រួសារបានល្អ។",
+            mid: "ចង់ដោះស្រាយបញ្ហា ប៉ុន្តែជួនកាលនៅស្ទាក់ស្ទើរក្នុងការសុំជំនួយពីខាងក្រៅ។",
+            low: "មានទម្លាប់ទ្រាំតែម្នាក់ឯង សូមប្រើប្រាស់សេវាប្រឹក្សា និងបកប្រែរបស់មជ្ឈមណ្ឌលគ្រួសារគីមជេដោយទំនុកចិត្ត។"
+          },
+          th: {
+            high: "มีความตั้งใจฟื้นฟูความสัมพันธ์และรู้จักใช้บริการปรึกษา ล่าม หรือกิจกรรมของศูนย์ครอบครัวอย่างเหมาะสม",
+            mid: "อยากคลี่คลายปัญหา แต่บางครั้งยังลังเลว่าจะขอความช่วยเหลือจากใครหรือที่ไหน",
+            low: "มักแบกรับปัญหาไว้คนเดียว ศูนย์ครอบครัวกิมเจพร้อมเป็นพื้นที่ปลอดภัยในการรับฟังและช่วยเหลือเสมอ"
+          },
+          lo: {
+            high: "ມີຄວາມຕັ້ງໃຈຟື້ນຟູຄວາມສຳພັນ ແລະ ຮູ້ຈັກໃຊ້ບໍລິການປຶກສາ ແປພາສາ ຫຼື ກິດຈະກຳຂອງສູນຄອບຄົວຢ່າງເໝາະສົມ.",
+            mid: "ຢາກແກ້ໄຂບັນຫາ ແຕ່ບາງຄັ້ງຍັງລັງເລວ່າຈະຂໍຄວາມຊ່ວຍເຫຼືອຈາກໃຜ ຫຼື ຢູ່ໃສ.",
+            low: "ມັກແບກຮັບບັນຫາໄວ້ຄົນດຽວ ສູນຄອບຄົວກິມເຈພ້ອມເປັນພື້ນທີ່ປອດໄພໃນການຮັບຟັງ ແລະ ຊ່ວຍເຫຼືອສະເໝີ."
+          },
+          ja: {
+            high: "関係を修復する意欲があり、一人で抱え込まず家族センターの相談・通訳・教育資源を上手に活用できます。",
+            mid: "解決したい気持ちはありますが、どこにどう助けを求めるか迷う場面があります。",
+            low: "一人で耐えなければならないという思いが強い状態です。金堤市家族センターの相談・通訳支援を気軽にご活用ください。"
+          },
+          tl: {
+            high: "May hangaring ayusin ang relasyon at marunong humingi ng tulong sa family center, counseling, at interpreter.",
+            mid: "Nais malutas ang problema ngunit nag-aalangan kung paano o saan hihingi ng tulong.",
+            low: "Pinipiling tiisin nang mag-isa; bukas ang Gimje Family Center upang umalalay at makinig sa iyo."
+          },
+          zh: {
+            high: "具有明确的修复关系意愿，不独自硬扛，善于利用家庭中心咨询、翻译与教育资源。",
+            mid: "有解决问题的意愿，但有时会犹豫不知如何向外寻求帮助。",
+            low: "习惯独自承受压力，金堤市家庭中心的咨询与翻译支持随时为您提供安全后盾。"
+          }
+        }
+      }
+    ];
+
+    const QUESTIONS = [
+      // 1. 문화·역할 기대 조율 (Q1~Q6)
+      { id: 1, dim: "role", rev: false, ko: "명절·제사·가족모임 등 행사 참여와 준비 비중을 두고 가족 간 기대가 달라 갈등을 겪는다.", vi: "Gia đình tôi thường xảy ra bất đồng vì kỳ vọng khác nhau về việc tham gia và chuẩn bị lễ Tết, giỗ chạp, họp mặt.", km: "គ្រួសារខ្ញុំតែងមានជម្លោះដោយសារការរំពឹងទុកខុសគ្នាលើការចូលរួម និងរៀបចំពិធីបុណ្យ ឬការជួបជុំគ្រួសារ។", th: "ครอบครัวมักมีความขัดแย้งเพราะความคาดหวังเรื่องการเข้าร่วมและเตรียมงานเทศกาล หรืองานรวมญาติไม่ตรงกัน", lo: "ຄອບຄົວມັກມີຄວາມຂັດແຍ້ງເພາະຄວາມຄາດຫວັງເລື່ອງການເຂົ້າຮ່ວມ ແລະ ກະກຽມງານບຸນ ຫຼື ງານລວມຍາດບໍ່ຕົງກັນ.", ja: "名節・法事・家族の集まりへの参加や準備の負担をめぐり、家族間で期待が食い違い葛藤が生じる。", tl: "Nagkakaroon ng alitan sa pamilya dahil magkaiba ang inaasahan sa pagdalo at paghahanda sa mga okasyon.", zh: "在节日、祭祀、家庭聚会等参与和筹备比重上，因家人期待不同而产生冲突。" },
+      { id: 2, dim: "role", rev: false, ko: "가사 분담, 자녀 양육 방식, 경제적 책임에 대한 내 생각과 가족의 기대가 어긋날 때가 있다.", vi: "Có những lúc suy nghĩ của tôi và kỳ vọng của gia đình lệch nhau về chia sẻ việc nhà, nuôi dạy con hoặc trách nhiệm tài chính.", km: "មានពេលខ្លះគំនិតរបស់ខ្ញុំ និងការរំពឹងទុករបស់គ្រួសារខុសគ្នាលើការចែករំលែកការងារផ្ទះ ការចិញ្ចឹមកូន ឬហិរញ្ញវត្ថុ។", th: "บางครั้งความคิดของฉันกับความคาดหวังของครอบครัวไม่ตรงกันเรื่องการแบ่งงานบ้าน การเลี้ยงลูก หรือภาระการเงิน", lo: "ບາງຄັ້ງຄວາມຄິດຂອງຂ້ອຍກັບຄວາມຄາດຫວັງຂອງຄອບຄົວບໍ່ຕົງກັນເລື່ອງການແບ່ງວຽກເຮືອນ ການລ້ຽງລູກ ຫຼື ການເງິນ.", ja: "家事分担・子育て方針・経済的役割について、自分の考えと家族の期待がずれることがある。", tl: "Minsan nagkakasalungat ang pananaw ko at ng pamilya sa gawaing-bahay, pagpapalaki ng anak, at gastusin.", zh: "在家务分工、子女养育方式、经济责任上，我的想法常与家人期待不一致。" },
+      { id: 3, dim: "role", rev: false, ko: "한국 사회나 가족이 바라는 ‘며느리·배우자·부모 역할’과 내가 소중히 여기는 기준 사이에서 내적 갈등을 느낀다.", vi: "Tôi cảm thấy mâu thuẫn nội tâm giữa vai trò 'con dâu, vợ/chồng, cha mẹ' mà gia đình Hàn Quốc mong đợi với tiêu chuẩn tôi trân trọng.", km: "ខ្ញុំមានវិបត្តិផ្លូវចិត្តរវាងតួនាទី 'កូនប្រសា ប្តីប្រពន្ធ ឪពុកម្តាយ' ដែលគ្រួសារកូរ៉េចង់បាន និងគោលការណ៍ដែលខ្ញុំឱ្យតម្លៃ។", th: "ฉันรู้สึกขัดแย้งในใจระหว่างบทบาท 'สะใภ้ คู่สมรส พ่อแม่' ที่ครอบครัวเกาหลีคาดหวัง กับหลักเกณฑ์ที่ฉันให้ความสำคัญ", lo: "ຂ້ອຍຮູ້ສຶກຂັດແຍ້ງໃນໃຈລະຫວ່າງບົດບາດ 'ລູກໄພ້ ຄູ່ສົມລົດ ພໍ່ແມ່' ທີ່ຄອບຄົວເກົາຫຼີຄາດຫວັງ ກັບຫຼັກເກນທີ່ຂ້ອຍໃຫ້ຄວາມສຳຄັນ.", ja: "韓国社会や家族が望む「嫁・配偶者・親の役割」と、自分が大切にする基準の間で葛藤を感じる。", tl: "Nakakaramdam ako ng panloob na alitan sa pagitan ng inaasahang papel bilang manugang/asawa/magulang at ng sarili kong pamantayan.", zh: "在韩国社会或家人期望的“儿媳·配偶·父母角色”与我看重的标准之间，我常感到内心冲突。" },
+      { id: 4, dim: "role", rev: false, ko: "예의, 호칭, 어른에 대한 태도 등 일상 예절의 기준 차이로 뜻밖의 오해나 서운함이 생긴다.", vi: "Sự khác biệt về chuẩn mực lễ phép, cách xưng hô và thái độ với người lớn tuổi dễ gây hiểu lầm hoặc chạnh lòng.", km: "ភាពខុសគ្នានៃស្តង់ដារសុជីវធម៌ ការហៅឈ្មោះ និងឥរិយាបថចំពោះចាស់ទុំ តែងបង្កការយល់ច្រឡំ ឬអន់ចិត្ត។", th: "ความต่างเรื่องมารยาท คำเรียกขาน และการปฏิบัติต่อผู้ใหญ่ ทำให้เกิดความเข้าใจผิดหรือน้อยใจโดยไม่คาดคิด", lo: "ຄວາມຕ່າງເລື່ອງມາລະຍາດ ຄຳເອີ້ນ ແລະ ການປະຕິບັດຕໍ່ຜູ້ໃຫຍ່ ເຮັດໃຫ້ເກີດຄວາມເຂົ້າໃຈຜິດ ຫຼື ນ້ອຍໃຈໂດຍບໍ່ຄາດຄິດ.", ja: "礼儀・呼び方・目上の人への態度など日常マナーの基準の違いから、思わぬ誤解や寂しさが生じる。", tl: "Nagdudulot ng maling akala o tampo ang pagkakaiba sa pamantayan ng paggalang, pagtawag, at pakikitungo sa nakatatanda.", zh: "因礼节、称呼、对待长辈的态度等日常礼仪标准不同，常产生意外误解或委屈。" },
+      { id: 5, dim: "role", rev: false, ko: "모국에서 자연스러웠던 생활 습관(식사·위생·시간·여가 등)이 한국 가정 기준과 맞지 않아 마찰이 생긴다.", vi: "Những thói quen sinh hoạt tự nhiên ở quê hương (ăn uống, vệ sinh, giờ giấc, giải trí) không hợp chuẩn gia đình Hàn nên gây va chạm.", km: "ទម្លាប់រស់នៅធម្មតានៅស្រុកកំណើត (ការហូបចុក អនាម័យ ពេលវេលា) មិនត្រូវនឹងគ្រួសារកូរ៉េ ធ្វើឱ្យមានការប៉ះទង្គិច។", th: "ความเคยชินในการใช้ชีวิตจากบ้านเกิด (การกิน ความสะอาด เวลา พักผ่อน) ไม่ตรงกับมาตรฐานครอบครัวเกาหลีทำให้เกิดความขัดแย้ง", lo: "ຄວາມຄຸ້ນເຄີຍໃນການໃຊ້ຊີວິດຈາກບ້ານເກີດ (ການກິນ ຄວາມສະອາດ ເວລາ ພັກຜ່ອນ) ບໍ່ຕົງກັບມາດຕະຖານຄອບຄົວເກົາຫຼີເຮັດໃຫ້ເກີດຄວາມຂັດແຍ້ງ.", ja: "母国では自然だった生活習慣（食事・衛生・時間・余暇など）が韓国の家庭基準と合わず摩擦が起きる。", tl: "Nagkakaroon ng tensyon kapag ang nakasanayang gawi sa sariling bansa (pagkain, oras, pahinga) ay iba sa pamantayan sa Korea.", zh: "在母国习以为常的生活习惯（饮食·卫生·作息·休闲等）与韩国家庭标准不符而引发摩擦。" },
+      { id: 6, dim: "role", rev: true,  ko: "우리 가족은 문화나 생활 방식이 달라도 서로의 기준을 존중하며 역할 차이를 무리 없이 조율한다.", vi: "Dù văn hóa hay lối sống khác nhau, gia đình tôi vẫn tôn trọng chuẩn mực của nhau và điều hòa vai trò êm đẹp.", km: "ទោះវប្បធម៌ ឬរបៀបរស់នៅខុសគ្នា ក៏គ្រួសារខ្ញុំគោរពគ្នា និងសម្របសម្រួលតួនាទីបានដោយរលូន។", th: "แม้มีวัฒนธรรมหรือวิถีชีวิตต่างกัน ครอบครัวของฉันก็เคารพกันและปรับบทบาทเข้าหากันได้ดี", lo: "ເຖິງມີວັດທະນະທຳ ຫຼື ວິຖີຊີວິດຕ່າງກັນ ຄອບຄົວຂອງຂ້ອຍກໍເຄົາລົບກັນ ແລະ ປັບບົດບາດເຂົ້າຫາກັນໄດ້ດີ.", ja: "私の家族は文化や生活様式が違っても互いの基準を尊重し、役割の違いを無理なく調整している。", tl: "Kahit magkaiba ang kultura o pamumuhay, iginagalang ng aming pamilya ang isa't isa at maayos na nagkakasundo.", zh: "即使文化或生活方式不同，我们家人也能尊重彼此标准，顺利协调角色差异。" },
+
+      // 2. 소통·맥락 해석 명료성 (Q7~Q12)
+      { id: 7, dim: "comm", rev: false, ko: "한국어 단어의 뜻은 알아도 말투·뉘앙스·숨은 의도를 파악하지 못해 오해가 생긴 적이 있다.", vi: "Dù biết nghĩa từ tiếng Hàn nhưng tôi từng bị hiểu lầm vì không nắm bắt hết ngữ điệu, sắc thái hay ẩn ý.", km: "ទោះដឹងអត្ថន័យពាក្យកូរ៉េ ក៏ខ្ញុំធ្លាប់មានការយល់ច្រឡំដោយសារមិនយល់ទឹកដមសំឡេង ឬអត្ថន័យបង្កប់។", th: "แม้รู้ความหมายคำศัพท์ภาษาเกาหลี แต่ก็เคยเข้าใจผิดเพราะจับน้ำเสียง นัยแฝง หรือเจตนาที่ซ่อนอยู่ไม่ได้", lo: "ເຖິງຮູ້ຄວາມໝາຍຄຳສັບພາສາເກົາຫຼີ ແຕ່ກໍເຄີຍເຂົ້າໃຈຜິດເພາະຈັບນ້ຳສຽງ ຫຼື ເຈດຕະນາທີ່ຊ່ອນຢູ່ບໍ່ໄດ້.", ja: "韓国語の単語の意味は分かっても、口調・ニュアンス・隠れた意図が掴めず誤解が生じたことがある。", tl: "Kahit alam ko ang kahulugan ng salitang Korean, nagkakaroon pa rin ng maling akala sa tono at pahiwatig.", zh: "即使明白韩语单词的意思，也曾因无法把握语气、细微差别和隐含意图而产生误解。" },
+      { id: 8, dim: "comm", rev: false, ko: "내 의도나 감정을 한국어로 충분히 설명하지 못해 답답함이 쌓이고 갈등으로 이어질 때가 있다.", vi: "Vì không diễn đạt hết ý định hay cảm xúc bằng tiếng Hàn nên sự bức bối tích tụ và dẫn đến xung đột.", km: "ដោយសារមិនអាចពន្យល់ពីគោលបំណង ឬអារម្មណ៍ជាភាសាកូរ៉េបានគ្រប់គ្រាន់ ធ្វើឱ្យតឹងទ្រូង និងក្លាយជាជម្លោះ។", th: "เพราะอธิบายความตั้งใจหรือความรู้สึกเป็นภาษาเกาหลีได้ไม่เต็มที่ ความอึดอัดจึงสะสมจนกลายเป็นความขัดแย้ง", lo: "ເພາະອະທິບາຍຄວາມຕັ້ງໃຈ ຫຼື ຄວາມຮູ້ສຶກເປັນພາສາເກົາຫຼີໄດ້ບໍ່ເຕັມທີ່ ຄວາມອຶດອັດຈຶ່ງສະສົມຈົນກາຍເປັນຄວາມຂັດແຍ້ງ.", ja: "自分の意図や感情を韓国語で十分に説明できず、もどかしさが溜まって葛藤につながることがある。", tl: "Dahil hindi ko maipaliwanag nang lubos sa Korean ang damdamin ko, naiipon ang bigat at nagiging alitan.", zh: "因无法用韩语充分表达自己的意图或感受，郁闷感积累并演变成冲突。" },
+      { id: 9, dim: "comm", rev: false, ko: "상대의 말이나 행동의 이유를 차분히 확인하기보다, 지레짐작하거나 단정 짓고 반응하는 편이다.", vi: "Thay vì bình tĩnh hỏi lại lý do lời nói hay hành động của đối phương, tôi thường suy đoán hoặc vội kết luận.", km: "ជំនួសឱ្យការសួរបញ្ជាក់ហេតុផលដោយស្ងប់ស្ងាត់ ខ្ញុំច្រើនទាយទុកមុន ឬសន្និដ្ឋានភ្លាមៗ។", th: "แทนที่จะถามเหตุผลของคำพูดหรือการกระทำอย่างใจเย็น ฉันมักคาดเดาไปเองหรือด่วนสรุปก่อน", lo: "ແທນທີ່ຈະຖາມເຫດຜົນຂອງຄຳເວົ້າ ຫຼື ການກະທຳຢ່າງໃຈເຢັນ ຂ້ອຍມັກຄາດເດົາໄປເອງ ຫຼື ດ່ວນສະຫຼຸບກ່ອນ.", ja: "相手の言葉や行動の理由を落ち着いて確認するより、思い込んだり決めつけたりして反応しがちだ。", tl: "Sa halip na mahinahong alamin ang dahilan ng kilos o salita ng iba, madalas akong nanghuhula o naghuhusga agad.", zh: "比起冷静确认对方言行的原因，我更容易先入为主地猜测或下定论并作出反应。" },
+      { id: 10, dim: "comm", rev: false, ko: "가족이나 주변 사람이 에둘러 말하거나 눈치를 주는 상황에서 그 뜻을 잘못 읽어 서운해질 때가 있다.", vi: "Khi người nhà hay xung quanh nói vòng vo hoặc ra dấu ý tứ, tôi dễ hiểu sai ý và thấy chạnh lòng.", km: "ពេលគ្រួសារ ឬអ្នកជុំវិញនិយាយបញ្ឆិតបញ្ឆៀង ឬឱ្យសញ្ញា ខ្ញុំងាយយល់ខុស ហើយមានអារម្មណ៍អន់ចិត្ត។", th: "เมื่อครอบครัวหรือคนรอบข้างพูดอ้อมๆ หรือส่งสัญญาณให้รู้ตัว ฉันมักตีความผิดจนรู้สึกน้อยใจ", lo: "ເມື່ອຄອບຄົວ ຫຼື ຄົນອ້ອມຂ້າງເວົ້າທາງອ້ອມ ຫຼື ສົ່ງສັນຍານໃຫ້ຮູ້ຕົວ ຂ້ອຍມັກຕີຄວາມຜິດຈົນຮູ້ສຶກນ້ອຍໃຈ.", ja: "家族や周囲の人が遠回しに言ったり空気で伝えようとしたりする場面で、意味を取り違えて寂しくなることがある。", tl: "Kapag nagpaparinig o nagpapahiwatig ang pamilya o iba, minsan mali ang pagkakaintindi ko at nagtatampo ako.", zh: "当家人或周围人委婉表达或使眼色时，我有时会误读意思而感到委屈。" },
+      { id: 11, dim: "comm", rev: false, ko: "갈등이 생겼을 때 감정이 앞서거나 말이 막혀, 내가 진짜 원하는 바를 전달하지 못한다.", vi: "Khi xảy ra xung đột, cảm xúc dâng lên hoặc nghẹn lời khiến tôi không truyền đạt được điều mình thực sự muốn.", km: "ពេលមានជម្លោះ អារម្មណ៍ឡើងខ្លាំង ឬគាំងពាក្យ ធ្វើឱ្យខ្ញុំមិនអាចប្រាប់ពីអ្វីដែលខ្ញុំចង់បានពិតប្រាកដ។", th: "เมื่อเกิดความขัดแย้ง อารมณ์มักนำหน้าหรือพูดไม่ออก ทำให้สื่อสารสิ่งที่ต้องการจริงๆ ไม่ได้", lo: "ເມື່ອເກີດຄວາມຂັດແຍ້ງ ອາລົມມັກນຳໜ້າ ຫຼື ເວົ້າບໍ່ອອກ ເຮັດໃຫ້ສື່ສານສິ່ງທີ່ຕ້ອງການແທ້ໆ ບໍ່ໄດ້.", ja: "葛藤が起きたとき、感情が先立ったり言葉に詰まったりして、自分が本当に望むことを伝えられない。", tl: "Kapag may alitan, nauuna ang emosyon o nabubulol ako kaya hindi ko nasasabi ang talagang gusto ko.", zh: "发生冲突时，情绪占了上风或语塞，导致我无法传达真正想要表达的诉求。" },
+      { id: 12, dim: "comm", rev: true,  ko: "오해가 생겼을 때 서로에게 확인 질문을 던지며 사실과 감정을 차분히 맞춰가는 편이다.", vi: "Khi xảy ra hiểu lầm, chúng tôi thường đặt câu hỏi xác nhận để cùng đối chiếu sự thật và cảm xúc một cách bình tĩnh.", km: "ពេលមានការយល់ច្រឡំ ពួកយើងតែងសួរបញ្ជាក់គ្នាទៅវិញទៅមក ដើម្បីផ្ទៀងផ្ទាត់ការពិត និងអារម្មណ៍ដោយស្ងប់ស្ងាត់។", th: "เมื่อเกิดความเข้าใจผิด เรามักถามยืนยันกันและปรับความเข้าใจทั้งข้อเท็จจริงและความรู้สึกอย่างใจเย็น", lo: "ເມື່ອເກີດຄວາມເຂົ້າໃຈຜິດ ພວກເຮົາມັກຖາມຢືນຢັນກັນ ແລະ ປັບຄວາມເຂົ້າໃຈທັງຂໍ້ເທັດຈິງ ແລະ ຄວາມຮູ້ສຶກຢ່າງໃຈເຢັນ.", ja: "誤解が生じたとき、互いに確認の質問をしながら事実と感情を落ち着いてすり合わせる方だ。", tl: "Kapag may hindi pagkakaunawaan, nagtatanong kami nang mahinahon upang linawin ang katotohanan at damdamin.", zh: "产生误解时，双方会互相提出确认性问题，冷静地核对事实与感受。" },
+
+      // 3. 갈등 대처 및 조율 성향 (Q13~Q18)
+      { id: 13, dim: "coping", rev: false, ko: "갈등이 생기면 대화를 피하거나 문을 닫아버리고 혼자 감당하려는 쪽을 택한다.", vi: "Khi xảy ra xung đột, tôi thường tránh nói chuyện hoặc đóng lòng lại và chọn cách tự chịu đựng một mình.", km: "ពេលមានជម្លោះ ខ្ញុំច្រើនគេចវេះការសន្ទនា ឬបិទទ្វារចិត្ត ហើយជ្រើសរើសទ្រាំតែម្នាក់ឯង។", th: "เมื่อเกิดความขัดแย้ง ฉันมักหลีกเลี่ยงการพูดคุยหรือปิดกั้นตัวเองและเลือกแบกรับไว้คนเดียว", lo: "ເມື່ອເກີດຄວາມຂັດແຍ້ງ ຂ້ອຍມັກຫຼີກລ່ຽງການສົນທະນາ ຫຼື ປິດກັ້ນຕົນເອງ ແລະ ເລືອກແບກຮັບໄວ້ຄົນດຽວ.", ja: "葛藤が起きると対話を避けたり心を閉ざしたりして、一人で抱え込む方を選ぶ。", tl: "Kapag may alitan, iniiwasan ko ang pag-uusap o nagsasara ako ng loob at pinipiling tiisin mag-isa.", zh: "发生冲突时，我会回避对话或封闭自己，选择独自承受。" },
+      { id: 14, dim: "coping", rev: false, ko: "당장은 참고 넘어가더라도, 서운함과 불만이 마음속에 쌓였다가 한꺼번에 터질 때가 있다.", vi: "Dù lúc đầu cố nhịn cho qua, nhưng nỗi buồn và bất mãn tích tụ trong lòng rồi có lúc bùng nổ một lần.", km: "ទោះបីដំបូងអត់ធ្មត់ឱ្យកន្លងផុត ក៏ការអន់ចិត្ត និងមិនពេញចិត្តកកកុញក្នុងចិត្ត រួចផ្ទុះឡើងម្តងម្កាល។", th: "แม้ตอนแรกจะอดทนปล่อยผ่านไป แต่ความน้อยใจและความไม่พอใจมักสะสมจนระเบิดออกมาทีเดียว", lo: "ເຖິງຕອນທຳອິດຈະອົດທົນປ່ອຍຜ່ານໄປ ແຕ່ຄວາມນ້ອຍໃຈ ແລະ ຄວາມບໍ່ພໍໃຈມັກສະສົມຈົນລະເບີດອອກມາເທື່ອດຽວ.", ja: "その場は我慢してやり過ごしても、寂しさや不満が心の中に溜まり一気に爆発することがある。", tl: "Kahit tinitiis ko muna sa simula, naiipon ang sama ng loob at bigla na lang sumasabog minsan.", zh: "虽然当下忍耐过去，但委屈和不满会在心里越积越多，有时会一次性爆发。" },
+      { id: 15, dim: "coping", rev: false, ko: "갈등 상황에서 내 입장을 관철하려 하거나 상대의 잘못을 짚어내려다 분위기가 더 날카로워진다.", vi: "Trong tình huống xung đột, việc cố bảo vệ lập trường hoặc chỉ ra lỗi của đối phương khiến không khí căng thẳng hơn.", km: "ក្នុងស្ថានភាពជម្លោះ ការព្យាយាមការពារជំហរខ្លួន ឬចង្អុលបង្ហាញកំហុសអ្នកដទៃ ធ្វើឱ្យបរិយាកាសកាន់តែតានតឹង។", th: "ในสถานการณ์ขัดแย้ง การพยายามยืนยันจุดยืนของตนหรือชี้ความผิดของอีกฝ่ายทำให้บรรยากาศตึงเครียดขึ้น", lo: "ໃນສະຖານະການຂັດແຍ້ງ ການພະຍາຍາມຢືນຢັນຈຸດຢືນຂອງຕົນ ຫຼື ຊີ້ຄວາມຜິດຂອງອີກຝ່າຍເຮັດໃຫ້ບັນຍາກາດຕຶງຄຽດຂຶ້ນ.", ja: "葛藤場面で自分の立場を押し通そうとしたり相手の非を指摘したりして、かえって雰囲気が険悪になる。", tl: "Sa gitna ng alitan, mas nagiging matalim ang usapan kapag ipinipilit ko ang panig ko o itinuturo ang mali ng iba.", zh: "在冲突中，试图坚持己见或指出对方过错，反而让气氛变得更加尖锐。" },
+      { id: 16, dim: "coping", rev: false, ko: "갈등이 생겼을 때 ‘시간이 지나면 저절로 해결되겠지’ 하며 근본적인 대화를 미루는 편이다.", vi: "Khi có xung đột, tôi thường nghĩ 'thời gian trôi qua sẽ tự ổn' và trì hoãn cuộc trò chuyện cốt lõi.", km: "ពេលមានជម្លោះ ខ្ញុំតែងគិតថា 'ពេលវេលាកន្លងទៅនឹងដោះស្រាយដោយខ្លួនឯង' ហើយពន្យារពេលជជែកគ្នា។", th: "เมื่อเกิดความขัดแย้ง ฉันมักคิดว่า 'เดี๋ยวเวลาผ่านไปก็คงดีขึ้นเอง' และผัดวันการพูดคุยอย่างจริงจัง", lo: "ເມື່ອເກີດຄວາມຂັດແຍ້ງ ຂ້ອຍມັກຄິດວ່າ 'ດຽວເວລາຜ່ານໄປກໍຄົງດີຂຶ້ນເອງ' ແລະ ເລື່ອນການລົມກັນຢ່າງຈິງຈັງ.", ja: "葛藤が起きたとき「時間が経てば自然に解決するだろう」と思い、本質的な話し合いを先延ばしにしがちだ。", tl: "Kapag may alitan, iniisip kong 'lilipas din ito sa paglipas ng panahon' kaya ipinagpapaliban ko ang pag-uusap.", zh: "发生冲突时，我倾向于认为“时间久了自然会解决”，从而推迟实质性沟通。" },
+      { id: 17, dim: "coping", rev: false, ko: "갈등 중에 상대의 말이나 태도가 바뀌지 않으면 쉽게 지치고 대화를 이어갈 의욕을 잃는다.", vi: "Trong lúc xung đột, nếu lời nói hay thái độ của đối phương không đổi, tôi dễ mệt mỏi và mất động lực trò chuyện tiếp.", km: "ក្នុងពេលមានជម្លោះ បើពាក្យសម្តី ឬឥរិយាបថអ្នកដទៃមិនផ្លាស់ប្តូរ ខ្ញុំងាយហត់ និងអស់កម្លាំងចិត្តបន្តការសន្ទនា។", th: "ระหว่างขัดแย้ง หากคำพูดหรือท่าทีของอีกฝ่ายไม่เปลี่ยน ฉันมักเหนื่อยง่ายและหมดกำลังใจที่จะคุยต่อ", lo: "ລະຫວ່າງຂັດແຍ້ງ ຫາກຄຳເວົ້າ ຫຼື ທ່າທີຂອງອີກຝ່າຍບໍ່ປ່ຽນ ຂ້ອຍມັກເມື່ອຍງ່າຍ ແລະ ໝົດກຳລັງໃຈທີ່ຈະລົມຕໍ່.", ja: "葛藤の最中に相手の言葉や態度が変わらないと、すぐに疲れて対話を続ける意欲を失ってしまう。", tl: "Habang may alitan, madali akong mapagod at mawalan ng ganang makipag-usap kung hindi nagbabago ang kausap.", zh: "冲突中如果对方的言辞或态度没有改变，我很容易疲惫并失去继续对话的意愿。" },
+      { id: 18, dim: "coping", rev: true,  ko: "갈등 상황에서도 감정을 잠시 가라앉힌 뒤, 서로에게 현실적인 타협점을 찾으려 노력한다.", vi: "Ngay cả khi xung đột, tôi vẫn cố gắng bình tĩnh lại một chút rồi tìm điểm thỏa hiệp thực tế cho cả hai.", km: "ទោះក្នុងស្ថានភាពជម្លោះ ក៏ខ្ញុំព្យាយាមរំងាប់អារម្មណ៍មួយភ្លែត រួចរកចំណុចសម្របសម្រួលជាក់ស្តែងសម្រាប់ទាំងពីរនាក់។", th: "แม้ในสถานการณ์ขัดแย้ง ฉันก็พยายามสงบอารมณ์สักครู่ แล้วหาจุดประนีประนอมที่ทำได้จริงร่วมกัน", lo: "ເຖິງໃນສະຖານະການຂັດແຍ້ງ ຂ້ອຍກໍພະຍາຍາມສະຫງົບອາລົມຈັກໜ້ອຍ ແລ້ວຫາຈຸດປະນີປະນອມທີ່ເຮັດໄດ້ຈິງຮ່ວມກັນ.", ja: "葛藤場面でも感情をいったん落ち着かせた後、互いに現実的な妥協点を探そうと努力する。", tl: "Kahit may alitan, pinapakalma ko muna ang sarili at nagsisikap humanap ng makatotohanang kompromiso.", zh: "即使在冲突情境中，我也会先平复情绪，努力寻找双方都能接受的现实折中点。" },
+
+      // 4. 갈등 스트레스 완충 및 정서 회복력 (Q19~Q24)
+      { id: 19, dim: "emotion", rev: false, ko: "가족이나 주변과의 갈등이 생기면 며칠씩 마음이 무겁고 일상생활에 집중하기 어렵다.", vi: "Khi xảy ra xung đột với gia đình hoặc xung quanh, lòng tôi nặng trĩu nhiều ngày và khó tập trung vào sinh hoạt.", km: "ពេលមានជម្លោះជាមួយគ្រួសារ ឬអ្នកជុំវិញ ចិត្តខ្ញុំធ្ងន់ធ្ងរជាច្រើនថ្ងៃ និងពិបាកផ្តោតលើជីវភាពប្រចាំថ្ងៃ។", th: "เมื่อเกิดความขัดแย้งกับครอบครัวหรือคนรอบข้าง ฉันมักหนักใจไปหลายวันและไม่มีสมาธิใช้ชีวิตประจำวัน", lo: "ເມື່ອເກີດຄວາມຂັດແຍ້ງກັບຄອບຄົວ ຫຼື ຄົນອ້ອມຂ້າງ ຂ້ອຍມັກໜັກໃຈໄປຫຼາຍມື້ ແລະ ບໍ່ມີສະມາທິໃຊ້ຊີວິດປະຈຳວັນ.", ja: "家族や周囲との葛藤が起きると何日も心が重く、日常生活に集中しにくくなる。", tl: "Kapag nagkakaroon ng alitan sa pamilya o iba, mabigat ang loob ko nang ilang araw at mahirap mag-focus.", zh: "一旦与家人或周围人发生冲突，我会连续几天心情沉重，难以专注日常生活。" },
+      { id: 20, dim: "emotion", rev: false, ko: "갈등 상황에서 ‘내가 부족하거나 외국인이라서 이런 일이 생기나’ 하는 위축감이나 자책이 든다.", vi: "Trong lúc xung đột, tôi thường tự ti hoặc tự trách rằng 'do mình thiếu sót hay vì mình là người nước ngoài nên mới vậy'.", km: "ក្នុងពេលមានជម្លោះ ខ្ញុំតែងបន្ទោសខ្លួនឯងថា 'ដោយសារខ្ញុំខ្វះខាត ឬជាជនបរទេសទើបមានរឿងបែបនេះ'។", th: "ในสถานการณ์ขัดแย้ง ฉันมักรู้สึกด้อยค่าหรือโทษตัวเองว่า 'เพราะฉันไม่ดีพอหรือเป็นคนต่างชาติจึงเกิดเรื่องแบบนี้'", lo: "ໃນສະຖານະການຂັດແຍ້ງ ຂ້ອຍມັກຮູ້ສຶກດ້ອຍຄ່າ ຫຼື ໂທດຕົນເອງວ່າ 'ເພາະຂ້ອຍບໍ່ດີພໍ ຫຼື ເປັນຄົນຕ່າງປະເທດຈຶ່ງເກີດເລື່ອງແບບນີ້'.", ja: "葛藤場面で「自分が未熟だから、外国人だからこうなるのか」という萎縮や自責の念が生じる。", tl: "Sa gitna ng alitan, nanliliit ako o sinisisi ang sarili na 'dahil ba kulang ako o dayuhan ako kaya nangyayari ito'.", zh: "在冲突中，我会产生“是不是因为我不够好或是外国人所以才这样”的自卑或自责感。" },
+      { id: 21, dim: "emotion", rev: false, ko: "갈등으로 인한 긴장과 스트레스가 신체적 증상(두통·소화불량·수면 방해·무기력 등)으로 이어진다.", vi: "Căng thẳng do xung đột thường dẫn đến triệu chứng cơ thể như đau đầu, khó tiêu, mất ngủ hoặc mệt mỏi.", km: "ភាពតានតឹងពីជម្លោះតែងបង្កជារោគសញ្ញារាងកាយ ដូចជាឈឺក្បាល ពិបាករំលាយអាហារ គេងមិនលក់ ឬអស់កម្លាំង។", th: "ความตึงเครียดจากความขัดแย้งมักส่งผลต่อร่างกาย เช่น ปวดหัว อาหารไม่ย่อย นอนไม่หลับ หรืออ่อนเพลีย", lo: "ຄວາມຕຶງຄຽດຈາກຄວາມຂັດແຍ້ງມັກສົ່ງຜົນຕໍ່ຮ່າງກາຍ ເຊັ່ນ: ເຈັບຫົວ ອາຫານບໍ່ຍ່ອຍ ນອນບໍ່ຫຼັບ ຫຼື ອ່ອນເພຍ.", ja: "葛藤による緊張やストレスが、頭痛・胃腸の不調・睡眠の乱れ・無気力などの身体症状につながる。", tl: "Ang stress mula sa alitan ay nagdudulot ng pananakit ng ulo, hirap sa pagtulog, o panghihina ng katawan.", zh: "冲突带来的紧张和压力会转化为身体症状（如头痛、消化不良、失眠、无力等）。" },
+      { id: 22, dim: "emotion", rev: false, ko: "갈등이 반복될 때 관계가 완전히 틀어질 것 같은 불안감에 크게 흔들린다.", vi: "Khi xung đột lặp đi lặp lại, tôi dễ dao động mạnh vì lo sợ mối quan hệ sẽ đổ vỡ hoàn toàn.", km: "ពេលជម្លោះកើតឡើងដដែលៗ ខ្ញុំរង្គោះរង្គើខ្លាំងដោយភ័យខ្លាចទំនាក់ទំនងនឹងប្រេះឆាទាំងស្រុង។", th: "เมื่อความขัดแย้งเกิดซ้ำๆ ฉันมักหวั่นไหวอย่างมากเพราะกลัวว่าความสัมพันธ์จะพังทลายลง", lo: "ເມື່ອຄວາມຂັດແຍ້ງເກີດຊ້ຳໆ ຂ້ອຍມັກຫວັ່ນໄຫວຢ່າງຫຼວງຫຼາຍເພາະຢ້ານວ່າຄວາມສຳພັນຈະພັງທະລາຍລົງ.", ja: "葛藤が繰り返されると、関係が完全に壊れてしまうのではないかという不安に大きく揺さぶられる。", tl: "Kapag paulit-ulit ang alitan, labis akong nababalisa na baka tuluyang masira ang aming relasyon.", zh: "当冲突反复发生时，我会因担心关系彻底破裂而产生强烈不安。" },
+      { id: 23, dim: "emotion", rev: false, ko: "갈등 이후 감정을 추스르고 평정심을 되찾는 데 시간이 오래 걸린다.", vi: "Sau xung đột, tôi mất nhiều thời gian để ổn định lại cảm xúc và lấy lại sự bình tĩnh.", km: "ក្រោយពេលមានជម្លោះ ខ្ញុំត្រូវការពេលយូរដើម្បីសម្រួលអារម្មណ៍ និងទទួលបានភាពស្ងប់ស្ងាត់ឡើងវិញ។", th: "หลังเกิดความขัดแย้ง ฉันใช้เวลานานกว่าจะจัดการอารมณ์และกลับมาสงบนิ่งได้เหมือนเดิม", lo: "ຫຼັງເກີດຄວາມຂັດແຍ້ງ ຂ້ອຍໃຊ້ເວລາດົນກວ່າຈະຈັດການອາລົມ ແລະ ກັບມາສະຫງົບນິ່ງໄດ້ຄືເກົ່າ.", ja: "葛藤の後、気持ちを立て直して平常心を取り戻すまでに長い時間がかかる。", tl: "Matagal bago ko maayos ang aking damdamin at maibalik ang kapanatagan pagkatapos ng alitan.", zh: "冲突过后，我需要很长时间才能平复情绪、找回平静。" },
+      { id: 24, dim: "emotion", rev: true,  ko: "갈등이나 서운함이 있더라도 스스로 마음을 다독이고 일상의 리듬을 비교적 빨리 되찾는다.", vi: "Dù có xung đột hay buồn bực, tôi vẫn tự vỗ về bản thân và lấy lại nhịp sống thường ngày khá nhanh.", km: "ទោះមានជម្លោះ ឬការអន់ចិត្ត ក៏ខ្ញុំអាចលួងលោមចិត្តខ្លួនឯង និងទទួលបានចង្វាក់ជីវិតប្រចាំថ្ងៃវិញយ៉ាងឆាប់រហ័ស។", th: "แม้มีความขัดแย้งหรือความน้อยใจ ฉันก็ปลอบใจตัวเองและกลับสู่จังหวะชีวิตประจำวันได้ค่อนข้างเร็ว", lo: "ເຖິງມີຄວາມຂັດແຍ້ງ ຫຼື ຄວາມນ້ອຍໃຈ ຂ້ອຍກໍປອບໃຈຕົນເອງ ແລະ ກັບສູ່ຈັງຫວະຊີວິດປະຈຳວັນໄດ້ຂ້ອນຂ້າງໄວ.", ja: "葛藤や寂しさがあっても自分で気持ちを整え、日常のリズムを比較的早く取り戻せる。", tl: "Kahit may alitan o tampo, napapayapa ko ang sarili at mabilis nakakabalik sa normal na takbo ng araw.", zh: "即使出现冲突或委屈，我也能自我宽慰并较快找回日常生活的节奏。" },
+
+      // 5. 갈등 해결 의지 및 지지 자원 활용 (Q25~Q30)
+      { id: 25, dim: "resource", rev: true,  ko: "갈등이나 오해가 생긴 뒤에도 관계를 회복하고 서로를 이해하려는 마음이 남아 있다.", vi: "Ngay cả sau khi xảy ra xung đột hay hiểu lầm, tôi vẫn giữ mong muốn hàn gắn và thấu hiểu lẫn nhau.", km: "ទោះបីក្រោយពេលមានជម្លោះ ឬការយល់ច្រឡំ ក៏ខ្ញុំនៅតែមានចិត្តចង់ផ្សះផ្សា និងយល់ពីគ្នា។", th: "แม้หลังเกิดความขัดแย้งหรือความเข้าใจผิด ฉันก็ยังคงมีความตั้งใจที่จะฟื้นฟูความสัมพันธ์และเข้าใจกัน", lo: "ເຖິງຫຼັງເກີດຄວາມຂັດແຍ້ງ ຫຼື ຄວາມເຂົ້າໃຈຜິດ ຂ້ອຍກໍຍັງຄົງມີຄວາມຕັ້ງໃຈທີ່ຈະຟື້ນຟູຄວາມສຳພັນ ແລະ ເຂົ້າໃຈກັນ.", ja: "葛藤や誤解が生じた後でも、関係を修復し互いに理解しようとする気持ちが残っている。", tl: "Kahit pagkatapos ng alitan o maling akala, nananatili ang hangarin kong ayusin ang relasyon at magkaintindihan.", zh: "即使在发生冲突或误解之后，我心中依然留有修复关系、彼此理解的意愿。" },
+      { id: 26, dim: "resource", rev: true,  ko: "갈등 상황에서 내 감정과 요구를 비난 없이 표현하는 대화법을 배워보고 싶다.", vi: "Tôi muốn học cách giao tiếp giúp bày tỏ cảm xúc và mong muốn của mình trong xung đột mà không trách móc.", km: "ខ្ញុំចង់រៀនវិធីសន្ទនាដែលអាចបង្ហាញអារម្មណ៍ និងតម្រូវការរបស់ខ្ញុំក្នុងពេលមានជម្លោះដោយគ្មានការស្តីបន្ទោស។", th: "ฉันอยากเรียนรู้วิธีสื่อสารที่ช่วยบอกความรู้สึกและความต้องการของตนเองในยามขัดแย้งโดยไม่กล่าวโทษกัน", lo: "ຂ້ອຍຢາກຮຽນຮູ້ວິທີສື່ສານທີ່ຊ່ວຍບອກຄວາມຮູ້ສຶກ ແລະ ຄວາມຕ້ອງການຂອງຕົນເອງໃນຍາມຂັດແຍ້ງໂດຍບໍ່ກ່າວໂທດກັນ.", ja: "葛藤場面で自分の感情や要望を非難せずに伝える対話法を学んでみたい。", tl: "Gusto kong matutunan ang paraan ng pakikipag-usap na naipapahayag ang damdamin nang walang paninisi.", zh: "我想学习在冲突中不带指责地表达自身感受与需求的沟通方法。" },
+      { id: 27, dim: "resource", rev: true,  ko: "가족 갈등이나 문화 차이로 힘들 때, 편하게 속마음을 털어놓을 수 있는 사람이나 지지망이 있다.", vi: "Khi mệt mỏi vì xung đột gia đình hay khác biệt văn hóa, tôi có người hoặc mạng lưới hỗ trợ để thoải mái tâm sự.", km: "ពេលពិបាកចិត្តដោយសារជម្លោះគ្រួសារ ឬភាពខុសគ្នានៃវប្បធម៌ ខ្ញុំមានអ្នក ឬបណ្តាញគាំទ្រដែលអាចនិយាយប្រាប់បានដោយស្រួលចិត្ត។", th: "เมื่อทุกข์ใจจากความขัดแย้งในครอบครัวหรือความต่างทางวัฒนธรรม ฉันมีคนหรือเครือข่ายที่ระบายความในใจได้อย่างสบายใจ", lo: "ເມື່ອທຸກໃຈຈາກຄວາມຂັດແຍ້ງໃນຄອບຄົວ ຫຼື ຄວາມຕ່າງທາງວັດທະນະທຳ ຂ້ອຍມີຄົນ ຫຼື ເຄືອຂ່າຍທີ່ລະບາຍຄວາມໃນໃຈໄດ້ຢ່າງສະບາຍໃຈ.", ja: "家族の葛藤や文化の違いで辛いとき、気軽に本音を打ち明けられる人や支え合えるつながりがある。", tl: "Kapag nahihirapan sa alitan sa pamilya o kultura, mayroon akong mapagkakatiwalaang mapagsasabihan ng saloobin.", zh: "当因家庭冲突或文化差异感到痛苦时，我有可以放心倾诉的人或支持网络。" },
+      { id: 28, dim: "resource", rev: true,  ko: "필요할 때 가족센터 상담사, 통·번역 지원, 제3자 중재 등 외부 도움을 요청하는 것이 자연스럽다.", vi: "Khi cần thiết, tôi thấy việc nhờ hỗ trợ bên ngoài như tư vấn viên trung tâm gia đình, thông dịch hay hòa giải là điều tự nhiên.", km: "ពេលចាំបាច់ ខ្ញុំយល់ថាការសុំជំនួយពីខាងក្រៅ ដូចជាអ្នកប្រឹក្សាមជ្ឈមណ្ឌលគ្រួសារ ឬអ្នកបកប្រែ គឺជារឿងធម្មតា។", th: "เมื่อจำเป็น ฉันรู้สึกว่าการขอความช่วยเหลือจากภายนอก เช่น ผู้ให้คำปรึกษาศูนย์ครอบครัว ล่าม หรือคนกลาง เป็นเรื่องปกติ", lo: "ເມື່ອຈຳເປັນ ຂ້ອຍຮູ້ສຶກວ່າການຂໍຄວາມຊ່ວຍເຫຼືອຈາກພາຍນອກ ເຊັ່ນ: ຜູ້ໃຫ້ຄຳປຶກສາສູນຄອບຄົວ ນາຍແປພາສາ ຫຼື ຄົນກາງ ເປັນເລື່ອງປົກກະຕິ.", ja: "必要なときに家族センターの相談員・通訳支援・第三者の仲介など外部の助けを求めることは自然なことだと思う。", tl: "Kapag kailangan, natural para sa akin ang humingi ng tulong sa counselor ng family center, interpreter, o tagapamagitan.", zh: "在需要时，我认为向家庭中心咨询师、翻译支持或第三方调解寻求外部帮助是很自然的。" },
+      { id: 29, dim: "resource", rev: true,  ko: "갈등 해결을 위해 나만의 대처 방식뿐만 아니라 배우자·가족과의 소통 접점을 넓히는 방법을 찾으려 한다.", vi: "Để giải quyết xung đột, tôi cố gắng tìm cách mở rộng điểm chạm giao tiếp với vợ/chồng và gia đình chứ không chỉ tự xoay xở.", km: "ដើម្បីដោះស្រាយជម្លោះ ខ្ញុំព្យាយាមរកវិធីពង្រីកការប្រាស្រ័យទាក់ទងជាមួយប្តីប្រពន្ធ និងគ្រួសារ មិនមែនគ្រាន់តែដោះស្រាយម្នាក់ឯងទេ។", th: "เพื่อคลี่คลายความขัดแย้ง ฉันพยายามหาวิธีเพิ่มพื้นที่สื่อสารกับคู่สมรสและครอบครัว ไม่ใช่แค่ปรับตัวอยู่ฝ่ายเดียว", lo: "ເພື່ອແກ້ໄຂຄວາມຂັດແຍ້ງ ຂ້ອຍພະຍາຍາມຫາວິທີເພີ່ມພື້ນທີ່ສື່ສານກັບຄູ່ສົມລົດ ແລະ ຄອບຄົວ ບໍ່ແມ່ນພຽງແຕ່ປັບຕົວຢູ່ຝ່າຍດຽວ.", ja: "葛藤解決のために自分だけの対処法だけでなく、配偶者や家族との対話の接点を広げる方法を探そうとしている。", tl: "Upang malutas ang alitan, naghahanap ako ng paraan para mapalawak ang komunikasyon sa asawa at pamilya.", zh: "为了解决冲突，我不仅调整个人应对方式，也努力寻找扩大与配偶及家人沟通交集的方法。" },
+      { id: 30, dim: "resource", rev: false, ko: "갈등 문제는 외부에 알리거나 도움을 청하기보다 무조건 혼자 감내해야 한다고 생각한다.", vi: "Tôi nghĩ chuyện xung đột gia đình thì dứt khoát phải tự chịu đựng một mình chứ không nên nói ra ngoài hay nhờ giúp đỡ.", km: "ខ្ញុំគិតថាបញ្ហាជម្លោះត្រូវតែទ្រាំតែម្នាក់ឯងដាច់ខាត ជាជាងប្រាប់អ្នកខាងក្រៅ ឬសុំជំនួយ។", th: "ฉันคิดว่าเรื่องความขัดแย้งต้องอดทนรับไว้คนเดียวเท่านั้น ไม่ควรบอกคนภายนอกหรือขอความช่วยเหลือ", lo: "ຂ້ອຍຄິດວ່າເລື່ອງຄວາມຂັດແຍ້ງຕ້ອງອົດທົນຮັບໄວ້ຄົນດຽວເທົ່ານັ້ນ ບໍ່ຄວນບອກຄົນພາຍນອກ ຫຼື ຂໍຄວາມຊ່ວຍເຫຼືອ.", ja: "葛藤の問題は外部に話したり助けを求めたりするより、無条件に一人で耐えるべきだと思う。", tl: "Iniisip kong ang alitan ay dapat tiisin nang mag-isa lamang sa halip na humingi ng tulong sa labas.", zh: "我认为冲突问题与其告知外部或寻求帮助，不如无条件地独自忍耐。" }
+    ];
+
+    let curLang = "ko";
+    let showKoSub = true;
+    let jumpIdx = 0;
+    let latestReport = null;
+    let lastSyncedSignature = null;
+
+    function readAnswers() {
+      const map = {};
+      QUESTIONS.forEach((q) => {
+        const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+        if (checked) map[q.id] = Number(checked.value);
+      });
+      return map;
+    }
+
+    function getSelectedNationality() {
+      const val = document.getElementById("respNat").value;
+      if (val === "기타") {
+        const custom = document.getElementById("respNatOther").value.trim();
+        return custom || UI_LANGS[curLang].unselected;
+      }
+      return val || UI_LANGS[curLang].unselected;
+    }
+
+    function syncOtherNationalityField() {
+      const val = document.getElementById("respNat").value;
+      document.getElementById("otherNatWrap").classList.toggle("visible", val === "기타");
+    }
+
+    function renderMetaSelects() {
+      const t = UI_LANGS[curLang];
+      const natSel = document.getElementById("respNat");
+      const prevNat = natSel.value;
+      natSel.innerHTML = NATIONALITIES.map(
+        (n) => `<option value="${n.value}">${n.labels[curLang] || n.labels.ko}</option>`
+      ).join("");
+      natSel.value = prevNat;
+      document.getElementById("respNatOther").placeholder = t.natOtherPh;
+      syncOtherNationalityField();
+
+      const staySel = document.getElementById("respStay");
+      const prevStay = staySel.value;
+      staySel.innerHTML = STAY_PERIODS.map(
+        (s) => `<option value="${s.value}">${s.labels[curLang] || s.labels.ko}</option>`
+      ).join("");
+      staySel.value = prevStay;
+    }
+
+    function updateProgress() {
+      const t = UI_LANGS[curLang];
+      const ans = readAnswers();
+      const cnt = Object.keys(ans).length;
+      const pct = Math.round((cnt / QUESTIONS.length) * 100);
+      document.getElementById("progressText").textContent = `${t.progress}: ${cnt} / ${QUESTIONS.length} (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function classifyScore(avg) {
+      const g = UI_LANGS[curLang].grades;
+      if (avg >= 4.0) return { label: g.high, cls: "badge-high", tier: "high" };
+      if (avg >= 3.0) return { label: g.mid, cls: "badge-mid", tier: "mid" };
+      return { label: g.low, cls: "badge-low", tier: "low" };
+    }
+
+    function renderQuestions() {
+      const t = UI_LANGS[curLang];
+      const saved = readAnswers();
+
+      document.getElementById("lblKoSub").textContent = t.koSubLabel;
+      document.getElementById("uiScaleHint").textContent = t.scale.join(" · ");
+      document.getElementById("uiBadge").textContent = t.badge;
+      document.getElementById("uiTitle").textContent = t.title;
+      document.getElementById("uiDesc").textContent = t.desc;
+      document.getElementById("lblName").textContent = t.name;
+      document.getElementById("respName").placeholder = t.namePh;
+      document.getElementById("lblNat").textContent = t.nat;
+      document.getElementById("lblStay").textContent = t.stay;
+      document.getElementById("btnSubmit").textContent = t.submit;
+      document.getElementById("btnReset").textContent = t.reset;
+
+      document.getElementById("uiResBadge").textContent = t.resBadge;
+      document.getElementById("uiResTitle").textContent = t.resTitle;
+      document.getElementById("thDim").textContent = t.thDim;
+      document.getElementById("thSum").textContent = t.thSum;
+      document.getElementById("thAvg").textContent = t.thAvg;
+      document.getElementById("thGrade").textContent = t.thGrade;
+      document.getElementById("thGuide").textContent = t.thGuide;
+      document.getElementById("footLabel").textContent = t.footLabel;
+      document.getElementById("btnCsv").textContent = t.csv;
+      document.getElementById("btnPrint").textContent = t.print;
+      document.getElementById("uiFooter").textContent = t.footer;
+
+      renderMetaSelects();
+
+      const container = document.getElementById("itemsContainer");
+      container.innerHTML = "";
+
+      DIMENSIONS.forEach((dim) => {
+        const block = document.createElement("div");
+        block.className = "dim-block";
+
+        const header = document.createElement("div");
+        header.className = "dim-header";
+        header.innerHTML = `
+          <h2 class="dim-title">${dim.name[curLang] || dim.name.ko}</h2>
+          <span class="dim-caption">${dim.caption[curLang] || dim.caption.ko}</span>
+        `;
+        block.appendChild(header);
+
+        const dimQs = QUESTIONS.filter((q) => q.dim === dim.key);
+        dimQs.forEach((q) => {
+          const row = document.createElement("div");
+          row.className = "q-row";
+          row.id = `q_row_${q.id}`;
+
+          const revHtml = q.rev ? `<span class="rev-chip">${t.revChip}</span>` : "";
+          const promptText = q[curLang] || q.ko;
+          const koSubHtml = (curLang !== "ko" && showKoSub)
+            ? `<div class="q-ko">Q${q.id}. ${q.ko}</div>`
+            : "";
+
+          const optsHtml = t.scale.map((lbl, i) => {
+            const val = i + 1;
+            const isSel = saved[q.id] === val;
+            return `
+              <label class="opt-label ${isSel ? "active" : ""}">
+                <input type="radio" name="q_${q.id}" value="${val}" ${isSel ? "checked" : ""} />
+                <span>${lbl}</span>
+              </label>
+            `;
+          }).join("");
+
+          row.innerHTML = `
+            <div class="q-top">
+              <span class="q-num">Q${q.id}</span>
+              ${revHtml}
+            </div>
+            <div class="q-prompt">${promptText}</div>
+            ${koSubHtml}
+            <div class="likert-grid">${optsHtml}</div>
+          `;
+
+          row.querySelectorAll('input[type="radio"]').forEach((radio) => {
+            radio.addEventListener("change", () => {
+              row.querySelectorAll(".opt-label").forEach((l) => l.classList.remove("active"));
+              radio.closest(".opt-label").classList.add("active");
+              row.classList.remove("unanswered-focus");
+              const chip = row.querySelector(".miss-chip");
+              if (chip) chip.remove();
+              document.getElementById("warnBox").style.display = "none";
+              updateProgress();
+            });
+          });
+
+          block.appendChild(row);
+        });
+
+        container.appendChild(block);
+      });
+
+      updateProgress();
+      if (latestReport) {
+        showResults(false, false);
+      }
+    }
+
+    function highlightUnanswered(ans) {
+      const t = UI_LANGS[curLang];
+      const missing = QUESTIONS.filter((q) => ans[q.id] === undefined);
+      if (!missing.length) return;
+
+      document.querySelectorAll(".q-row.unanswered-focus").forEach((el) => el.classList.remove("unanswered-focus"));
+      document.querySelectorAll(".miss-chip").forEach((el) => el.remove());
+
+      missing.forEach((q) => {
+        const row = document.getElementById(`q_row_${q.id}`);
+        if (row) {
+          const top = row.querySelector(".q-top");
+          if (top && !top.querySelector(".miss-chip")) {
+            const chip = document.createElement("span");
+            chip.className = "miss-chip";
+            chip.textContent = t.missChip;
+            top.appendChild(chip);
+          }
+        }
+      });
+
+      const target = missing[jumpIdx % missing.length];
+      jumpIdx = (jumpIdx + 1) % missing.length;
+
+      const targetRow = document.getElementById(`q_row_${target.id}`);
+      if (targetRow) {
+        targetRow.classList.add("unanswered-focus");
+        targetRow.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      const warn = document.getElementById("warnBox");
+      warn.textContent = t.warnMissing
+        .replace("{rem}", String(missing.length))
+        .replace("{ids}", missing.map((m) => `Q${m.id}`).join(", "));
+      warn.style.display = "block";
+    }
+
+    function renderPentagonRadar(avgs) {
+      const svg = document.getElementById("radarSvg");
+      const cx = 145, cy = 144, maxR = 86;
+      const n = DIMENSIONS.length;
+
+      const angleOf = (i) => -Math.PI / 2 + (2 * Math.PI * i) / n;
+      const pointOf = (i, ratio) => {
+        const a = angleOf(i);
+        return [cx + maxR * ratio * Math.cos(a), cy + maxR * ratio * Math.sin(a)];
+      };
+
+      let markup = "";
+      [0.25, 0.5, 0.75, 1].forEach((r) => {
+        const pts = DIMENSIONS.map((_, i) => pointOf(i, r).join(",")).join(" ");
+        markup += `<polygon points="${pts}" fill="none" stroke="#d8ceb9" stroke-width="1" />`;
+      });
+
+      DIMENSIONS.forEach((_, i) => {
+        const [x2, y2] = pointOf(i, 1);
+        markup += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#d8ceb9" stroke-width="1" />`;
+      });
+
+      const scorePts = DIMENSIONS.map((d, i) => pointOf(i, Math.max(0.08, avgs[d.key] / 5)).join(",")).join(" ");
+      markup += `<polygon points="${scorePts}" fill="rgba(12, 25, 44, 0.22)" stroke="#0c192c" stroke-width="2.2" />`;
+
+      DIMENSIONS.forEach((d, i) => {
+        const [px, py] = pointOf(i, Math.max(0.08, avgs[d.key] / 5));
+        markup += `<circle cx="${px}" cy="${py}" r="4.5" fill="#b58938" stroke="#ffffff" stroke-width="1.5" />`;
+
+        const [lx, ly] = pointOf(i, 1.25);
+        const anchor = Math.abs(lx - cx) < 12 ? "middle" : (lx > cx ? "start" : "end");
+        const labelShort = d.short[curLang] || d.short.ko;
+        markup += `<text x="${lx}" y="${ly + 4}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#0c192c">${labelShort}</text>`;
+      });
+
+      svg.innerHTML = markup;
+    }
+
+    async function sendToGoogleSheet(payload) {
+      const t = UI_LANGS[curLang];
+      const statusEl = document.getElementById("syncStatus");
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("여기에_갈등진단_웹앱_URL_입력")) {
+        statusEl.textContent = t.syncPending;
+        statusEl.style.color = "var(--muted)";
+        return;
+      }
+
+      const sig = JSON.stringify({
+        lang: payload.lang,
+        name: payload.name,
+        nat: payload.nat,
+        stay: payload.stay,
+        rawAnswers: payload.rawAnswers
+      });
+
+      if (lastSyncedSignature === sig) {
+        statusEl.textContent = t.syncAlready;
+        statusEl.style.color = "var(--navy-mid)";
+        return;
+      }
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        lastSyncedSignature = sig;
+        statusEl.textContent = t.syncSaved;
+        statusEl.style.color = "var(--high)";
+      } catch (err) {
+        statusEl.textContent = t.syncErr + err.message;
+        statusEl.style.color = "var(--low)";
+      }
+    }
+
+    function showResults(shouldScroll = true, shouldSync = true) {
+      const t = UI_LANGS[curLang];
+      const ans = readAnswers();
+      if (Object.keys(ans).length < QUESTIONS.length) {
+        if (shouldScroll) highlightUnanswered(ans);
+        return;
+      }
+
+      jumpIdx = 0;
+      document.getElementById("warnBox").style.display = "none";
+      document.querySelectorAll(".q-row.unanswered-focus").forEach((el) => el.classList.remove("unanswered-focus"));
+      document.querySelectorAll(".miss-chip").forEach((el) => el.remove());
+
+      const sums = {};
+      const avgs = {};
+      DIMENSIONS.forEach((d) => { sums[d.key] = 0; });
+
+      QUESTIONS.forEach((q) => {
+        const raw = ans[q.id];
+        const scored = POSITIVE_SCORE_IDS.has(q.id) ? raw : (6 - raw);
+        sums[q.dim] += scored;
+      });
+
+      let totalSum = 0;
+      const ranked = DIMENSIONS.map((d) => {
+        const s = sums[d.key];
+        const a = s / 6;
+        avgs[d.key] = a;
+        totalSum += s;
+        return {
+          key: d.key,
+          shortLabel: d.short[curLang] || d.short.ko,
+          fullLabel: d.name[curLang] || d.name.ko,
+          guideMap: d.guide[curLang] || d.guide.ko,
+          sum: s,
+          avg: a
+        };
+      });
+
+      const totalAvg = totalSum / 30;
+      const totalClass = classifyScore(totalAvg);
+      const sorted = [...ranked].sort((a, b) => b.avg - a.avg);
+      const strongest = sorted[0];
+      const weakest = sorted[sorted.length - 1];
+
+      const name = document.getElementById("respName").value.trim() || t.anon;
+      const nat = getSelectedNationality();
+      const stayCode = document.getElementById("respStay").value;
+      const stayObj = STAY_PERIODS.find((s) => s.value === stayCode);
+      const stayLabel = stayObj ? (stayObj.labels[curLang] || stayObj.labels.ko) : t.unselected;
+
+      document.getElementById("metaSummary").textContent = t.metaFmt
+        .replace("{name}", name)
+        .replace("{nat}", nat)
+        .replace("{stay}", stayLabel);
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-k">${t.kpiTotal}</div>
+          <div class="kpi-v">${totalSum} <span style="font-size:0.95rem;color:var(--muted);">/ 150</span></div>
+          <div class="kpi-s"><span class="${totalClass.cls}">${totalClass.label} (${totalAvg.toFixed(2)} / 5.0)</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-k">${t.kpiStrong}</div>
+          <div class="kpi-v" style="font-size:1.15rem;">${strongest.shortLabel}</div>
+          <div class="kpi-s" style="color:var(--high);">${strongest.sum} / 30 (${strongest.avg.toFixed(2)})</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-k">${t.kpiWeak}</div>
+          <div class="kpi-v" style="font-size:1.15rem;">${weakest.shortLabel}</div>
+          <div class="kpi-s" style="color:var(--low);">${weakest.sum} / 30 (${weakest.avg.toFixed(2)})</div>
+        </div>
+      `;
+
+      renderPentagonRadar(avgs);
+
+      document.getElementById("barList").innerHTML = ranked.map((item) => {
+        const pct = Math.round((item.sum / 30) * 100);
+        return `
+          <div>
+            <div class="bar-row-top">
+              <span>${item.fullLabel}</span>
+              <span>${item.sum} / 30 (${item.avg.toFixed(2)})</span>
+            </div>
+            <div class="bar-bg">
+              <div class="bar-fg" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("resultTbody").innerHTML = ranked.map((item) => {
+        const cl = classifyScore(item.avg);
+        return `
+          <tr>
+            <td class="left"><strong>${item.fullLabel}</strong></td>
+            <td><strong>${item.sum}</strong></td>
+            <td>${item.avg.toFixed(2)}</td>
+            <td><span class="${cl.cls}">${cl.label}</span></td>
+            <td class="left">${item.guideMap[cl.tier]}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("footSum").textContent = `${totalSum} / 150`;
+      document.getElementById("footAvg").textContent = totalAvg.toFixed(2);
+      document.getElementById("footGrade").innerHTML = `<span class="${totalClass.cls}">${totalClass.label}</span>`;
+      document.getElementById("footNote").textContent =
+        totalAvg >= 4.0 ? t.footHigh : (totalAvg >= 3.0 ? t.footMid : t.footLow);
+
+      const strongCl = classifyScore(strongest.avg);
+      const weakCl = classifyScore(weakest.avg);
+
+      document.getElementById("profileReport").innerHTML = `
+        <h3>${t.reportTitle}</h3>
+        <p style="margin:0 0 8px;">
+          • <strong>${t.strongPrefix} (${strongest.shortLabel}, ${strongest.avg.toFixed(2)}):</strong> ${strongest.guideMap[strongCl.tier]}
+        </p>
+        <p style="margin:0;">
+          • <strong>${t.weakPrefix} (${weakest.shortLabel}, ${weakest.avg.toFixed(2)}):</strong> ${weakest.guideMap[weakCl.tier]}
+        </p>
+      `;
+
+      latestReport = {
+        lang: curLang,
+        name,
+        nat,
+        stay: stayCode || stayLabel,
+        stayLabel,
+        ranked,
+        totalSum,
+        totalAvg: totalAvg.toFixed(2),
+        totalGrade: totalClass.label,
+        rawAnswers: ans
+      };
+
+      const sec = document.getElementById("resultSection");
+      sec.style.display = "block";
+
+      if (shouldSync) {
+        sendToGoogleSheet(latestReport);
+      }
+
+      if (shouldScroll) {
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    document.getElementById("langPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".lang-pill");
+      if (!btn) return;
+      document.querySelectorAll(".lang-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      curLang = btn.dataset.lang;
+      document.documentElement.lang = curLang;
+      renderQuestions();
+    });
+
+    document.getElementById("respNat").addEventListener("change", syncOtherNationalityField);
+
+    document.getElementById("toggleKoSub").addEventListener("change", (e) => {
+      showKoSub = e.target.checked;
+      renderQuestions();
+    });
+
+    document.getElementById("conflictForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      showResults(true, true);
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      setTimeout(() => {
+        document.querySelectorAll(".opt-label.active").forEach((l) => l.classList.remove("active"));
+        document.querySelectorAll(".q-row.unanswered-focus").forEach((el) => el.classList.remove("unanswered-focus"));
+        document.querySelectorAll(".miss-chip").forEach((el) => el.remove());
+        document.getElementById("respNatOther").value = "";
+        document.getElementById("warnBox").style.display = "none";
+        document.getElementById("syncStatus").textContent = "";
+        document.getElementById("resultSection").style.display = "none";
+        jumpIdx = 0;
+        latestReport = null;
+        lastSyncedSignature = null;
+        renderQuestions();
+      }, 0);
+    });
+
+    document.getElementById("btnCsv").addEventListener("click", () => {
+      if (!latestReport) return;
+      const r = latestReport;
+      const byKey = Object.fromEntries(r.ranked.map((x) => [x.key, x]));
+      const headers = [
+        "언어", "성명_이니셜", "국적", "한국정착기간",
+        "문화역할조율_합계", "문화역할조율_평균",
+        "소통맥락명료_합계", "소통맥락명료_평균",
+        "건설적대처_합계", "건설적대처_평균",
+        "정서회복탄력_합계", "정서회복탄력_평균",
+        "해결자원활용_합계", "해결자원활용_평균",
+        "전체합계", "전체평균", "종합수준"
+      ];
+      const values = [
+        r.lang, r.name, r.nat, r.stayLabel,
+        byKey.role.sum, byKey.role.avg.toFixed(2),
+        byKey.comm.sum, byKey.comm.avg.toFixed(2),
+        byKey.coping.sum, byKey.coping.avg.toFixed(2),
+        byKey.emotion.sum, byKey.emotion.avg.toFixed(2),
+        byKey.resource.sum, byKey.resource.avg.toFixed(2),
+        r.totalSum, r.totalAvg, r.totalGrade
+      ];
+      const csv = "\uFEFF" + headers.join(",") + "\n" + values.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `gimje_conflict_30_${r.name}_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderQuestions();
+  </script>
+</body>
+</html>
