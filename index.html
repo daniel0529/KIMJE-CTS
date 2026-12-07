@@ -813,7 +813,7 @@
 
   <script>
     // 배포된 갈등진단 Apps Script 웹 앱 URL(/exec)을 입력하세요.
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/여기에_갈등진단_웹앱_URL_입력/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwcw8T755fjaVChstufZm-JyBehJfzZ_CAJ4Hv5OT-ims2SgmgDeH2qmtcImblcKNnasg/exec";
 
     const NATIONALITIES = [
       { value: "", labels: { ko: "국적을 선택하세요", vi: "Chọn quốc tịch", km: "ជ្រើសរើសសញ្ជាតិ", th: "เลือกสัญชาติ", lo: "ເລືອກສັນຊາດ", ja: "国籍を選択してください", tl: "Piliin ang nasyonalidad", zh: "请选择国籍" } },
@@ -1830,7 +1830,7 @@
       const t = UI_LANGS[curLang];
       const statusEl = document.getElementById("syncStatus");
 
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("여기에_갈등진단_웹앱_URL_입력")) {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbwcw8T755fjaVChstufZm-JyBehJfzZ_CAJ4Hv5OT-ims2SgmgDeH2qmtcImblcKNnasg/exec")) {
         statusEl.textContent = t.syncPending;
         statusEl.style.color = "var(--muted)";
         return;
