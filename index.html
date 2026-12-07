@@ -812,7 +812,6 @@
   </div>
 
   <script>
-    // 배포된 갈등진단 Apps Script 웹 앱 URL(/exec)을 입력하세요.
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwcw8T755fjaVChstufZm-JyBehJfzZ_CAJ4Hv5OT-ims2SgmgDeH2qmtcImblcKNnasg/exec";
 
     const NATIONALITIES = [
@@ -1830,7 +1829,7 @@
       const t = UI_LANGS[curLang];
       const statusEl = document.getElementById("syncStatus");
 
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbwcw8T755fjaVChstufZm-JyBehJfzZ_CAJ4Hv5OT-ims2SgmgDeH2qmtcImblcKNnasg/exec")) {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("여기에_")) {
         statusEl.textContent = t.syncPending;
         statusEl.style.color = "var(--muted)";
         return;
